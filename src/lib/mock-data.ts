@@ -23,28 +23,28 @@ import {
 } from "@/types/domain";
 
 export const users: User[] = [
-  { id: "u-teacher", name: "林老师", email: "lin@example.edu", role: "TEACHER", avatarColor: "#f97316" },
-  { id: "u-a", name: "A 同学", email: "a@example.edu", role: "STUDENT", avatarColor: "#22c55e" },
-  { id: "u-b", name: "B 同学", email: "b@example.edu", role: "STUDENT", avatarColor: "#6366f1" },
-  { id: "u-c", name: "C 同学", email: "c@example.edu", role: "STUDENT", avatarColor: "#0ea5e9" },
-  { id: "u-d", name: "D 同学", email: "d@example.edu", role: "STUDENT", avatarColor: "#eab308" }
+  { id: "u-teacher", name: "Ms. Lin", email: "lin@example.edu", role: "TEACHER", avatarColor: "#f97316" },
+  { id: "u-a", name: "Alex", email: "a@example.edu", role: "STUDENT", avatarColor: "#22c55e" },
+  { id: "u-b", name: "Blair", email: "b@example.edu", role: "STUDENT", avatarColor: "#6366f1" },
+  { id: "u-c", name: "Casey", email: "c@example.edu", role: "STUDENT", avatarColor: "#0ea5e9" },
+  { id: "u-d", name: "Drew", email: "d@example.edu", role: "STUDENT", avatarColor: "#eab308" }
 ];
 
 export const courses: Course[] = [
   {
     id: "course-ai-ethics",
-    title: "AI 与社会探究",
-    description: "围绕 AI 技术、伦理、治理和社会影响进行协作探究。",
+    title: "AI and Society Inquiry",
+    description: "A collaborative inquiry course about AI technology, ethics, governance, and social impact.",
     teacherId: "u-teacher"
   }
 ];
 
 export const classes: ClassGroup[] = [
-  { id: "class-2026", courseId: "course-ai-ethics", name: "2026 春季班", term: "Spring 2026" }
+  { id: "class-2026", courseId: "course-ai-ethics", name: "Spring 2026 Cohort", term: "Spring 2026" }
 ];
 
 export const groups: LearningGroup[] = [
-  { id: "group-alpha", classId: "class-2026", name: "Alpha 小组", memberIds: ["u-a", "u-b", "u-c", "u-d"] }
+  { id: "group-alpha", classId: "class-2026", name: "Alpha Group", memberIds: ["u-a", "u-b", "u-c", "u-d"] }
 ];
 
 export const tasks: InquiryTask[] = [
@@ -52,11 +52,13 @@ export const tasks: InquiryTask[] = [
     id: "task-surveillance",
     courseId: "course-ai-ethics",
     classId: "class-2026",
-    title: "AI 校园监控是否应该进入学校？",
+    title: "Should AI Campus Surveillance Be Used in Schools?",
     description:
-      "学生需要围绕安全、隐私、技术准确率、数据治理和学生权利展开协作探究，并形成有条件的治理建议。",
-    inquiryQuestion: "学校是否应该部署 AI 校园监控系统？如果可以，边界和治理条件是什么？",
-    finalOutputRequirement: "小组提交一份治理建议报告，说明观点整合、证据使用、风险限制和未解决问题。",
+      "Students investigate safety, privacy, technical accuracy, data governance, and student rights, then build a conditional governance recommendation together.",
+    inquiryQuestion:
+      "Should schools deploy AI campus surveillance systems? If they can, what boundaries and governance conditions are necessary?",
+    finalOutputRequirement:
+      "Each group submits a governance recommendation report explaining how viewpoints were integrated, how evidence was used, what risks remain, and which questions are still unresolved.",
     currentStage: "group",
     dueDate: "2026-05-30",
     status: "ACTIVE"
@@ -67,23 +69,24 @@ export const taskMaterials: TaskMaterial[] = [
   {
     id: "mat-policy",
     taskId: "task-surveillance",
-    title: "校园数据治理政策节选",
+    title: "Campus Data Governance Policy Excerpt",
     type: "ARTICLE",
-    description: "介绍学校采集、保存和访问学生数据时应遵守的透明度与最小化原则。"
+    description: "Introduces transparency and data minimization principles for collecting, storing, and accessing student data."
   },
   {
     id: "mat-case",
     taskId: "task-surveillance",
-    title: "某地区校园安防系统案例",
+    title: "District Campus Safety System Case",
     type: "CASE",
-    description: "描述 AI 摄像头用于识别危险行为后的争议，包括误判、申诉和家长沟通。"
+    description:
+      "Describes a disputed use of AI cameras to identify risky behavior, including false positives, appeals, and parent communication."
   },
   {
     id: "mat-data",
     taskId: "task-surveillance",
-    title: "视觉识别准确率数据表",
+    title: "Visual Recognition Accuracy Data Table",
     type: "DATA",
-    description: "包含不同光照、遮挡和人群密度下识别准确率变化。"
+    description: "Shows how recognition accuracy changes under different lighting, occlusion, and crowd-density conditions."
   }
 ];
 
@@ -92,44 +95,51 @@ export const personalInquiries: PersonalInquiry[] = [
     id: "inq-a",
     taskId: "task-surveillance",
     studentId: "u-a",
-    initialPosition: "我倾向于支持有限场景使用 AI 监控，因为它可能提高校园安全响应速度。",
-    reasoning: "如果系统只用于危险行为识别，并且有人类复核，安全收益可能大于风险。",
-    uncertainties: ["数据保存多久才合理？", "误判责任由谁承担？"],
-    assumptions: ["系统准确率足够高", "学校会公开使用规则"],
-    stakeholders: ["学生", "教师", "家长", "学校管理者"],
+    initialPosition:
+      "I lean toward allowing limited AI surveillance in specific safety scenarios because it may improve the speed of campus safety responses.",
+    reasoning:
+      "If the system is used only to identify immediate risk and every alert receives human review, the safety benefit may outweigh the risks.",
+    uncertainties: ["How long should data be stored?", "Who is responsible when the system makes a false alert?"],
+    assumptions: ["The system is accurate enough", "The school will publish clear usage rules"],
+    stakeholders: ["Students", "Teachers", "Parents", "School administrators"],
     evidenceRefs: ["mat-case", "mat-data"]
   },
   {
     id: "inq-b",
     taskId: "task-surveillance",
     studentId: "u-b",
-    initialPosition: "我反对全面部署，因为校园监控会改变学生对学校空间的信任感。",
-    reasoning: "安全不能只看效率，数据被谁看见、保存多久、是否可申诉都影响学生权利。",
-    uncertainties: ["学生是否能拒绝被监控？"],
-    assumptions: ["监控会扩大管理权力"],
-    stakeholders: ["学生", "家长", "第三方供应商"],
+    initialPosition:
+      "I oppose broad deployment because campus surveillance could change students' sense of trust in school spaces.",
+    reasoning:
+      "Safety should not be judged only by efficiency. Who sees the data, how long it is kept, and whether students can appeal all affect student rights.",
+    uncertainties: ["Can students refuse to be monitored?"],
+    assumptions: ["Surveillance expands administrative power"],
+    stakeholders: ["Students", "Parents", "Third-party vendors"],
     evidenceRefs: ["mat-policy"]
   },
   {
     id: "inq-c",
     taskId: "task-surveillance",
     studentId: "u-c",
-    initialPosition: "我认为技术可行性需要和治理条件分开讨论。",
-    reasoning: "即使模型在部分场景有效，也不代表教育上应该无条件使用。",
-    uncertainties: ["准确率阈值应该怎么设定？"],
-    assumptions: ["不同场景的风险不同"],
-    stakeholders: ["技术供应商", "学校管理者", "学生"],
+    initialPosition: "I think technical feasibility and governance conditions need to be discussed separately.",
+    reasoning:
+      "Even if the model works in some situations, that does not mean it should be used without limits in education.",
+    uncertainties: ["What accuracy threshold should be required?"],
+    assumptions: ["Different settings create different risks"],
+    stakeholders: ["Technology vendors", "School administrators", "Students"],
     evidenceRefs: ["mat-data"]
   },
   {
     id: "inq-d",
     taskId: "task-surveillance",
     studentId: "u-d",
-    initialPosition: "我担心 AI 监控会让学生长期处在被观察的压力中。",
-    reasoning: "校园应该是学习和成长空间，不应该让学生觉得所有行为都会被算法记录。",
-    uncertainties: ["心理压力有没有可量化证据？"],
-    assumptions: ["被观察感会影响学生行为"],
-    stakeholders: ["学生", "心理辅导老师", "教师"],
+    initialPosition:
+      "I worry that AI surveillance will place students under long-term pressure to feel constantly observed.",
+    reasoning:
+      "School should be a space for learning and growth, not a place where every action feels recorded and evaluated by an algorithm.",
+    uncertainties: ["Is there measurable evidence about psychological pressure?"],
+    assumptions: ["Feeling observed changes student behavior"],
+    stakeholders: ["Students", "School counselors", "Teachers"],
     evidenceRefs: ["mat-case"]
   }
 ];
@@ -139,7 +149,7 @@ export const personalArtifacts: PersonalArtifact[] = [
     id: "art-a",
     taskId: "task-surveillance",
     studentId: "u-a",
-    title: "有限场景 AI 监控治理流程图",
+    title: "Limited-Use AI Surveillance Governance Flow",
     currentVersionId: "ver-a-2",
     status: "PUBLISHED",
     materialIds: ["mat-case", "mat-data"]
@@ -148,7 +158,7 @@ export const personalArtifacts: PersonalArtifact[] = [
     id: "art-b",
     taskId: "task-surveillance",
     studentId: "u-b",
-    title: "隐私风险与学生权利说明",
+    title: "Privacy Risks and Student Rights Brief",
     currentVersionId: "ver-b-1",
     status: "PUBLISHED",
     materialIds: ["mat-policy"]
@@ -157,7 +167,7 @@ export const personalArtifacts: PersonalArtifact[] = [
     id: "art-c",
     taskId: "task-surveillance",
     studentId: "u-c",
-    title: "准确率数据对治理边界的影响",
+    title: "How Accuracy Data Shapes Governance Boundaries",
     currentVersionId: "ver-c-1",
     status: "PUBLISHED",
     materialIds: ["mat-data"]
@@ -166,7 +176,7 @@ export const personalArtifacts: PersonalArtifact[] = [
     id: "art-d",
     taskId: "task-surveillance",
     studentId: "u-d",
-    title: "被观察感与校园关系",
+    title: "Being Observed and School Relationships",
     currentVersionId: "ver-d-1",
     status: "PUBLISHED",
     materialIds: ["mat-case"]
@@ -179,8 +189,8 @@ export const artifactVersions: ArtifactVersion[] = [
     artifactId: "art-a",
     versionNumber: 1,
     contentType: "MARKDOWN",
-    content: "我认为 AI 监控可以提高校园安全，尤其是在发现危险行为时。",
-    changeSummary: "初始表达，只强调安全收益。",
+    content: "I think AI surveillance can improve campus safety, especially when it helps detect risky behavior quickly.",
+    changeSummary: "Initial expression focused mostly on safety benefits.",
     createdAt: "2026-05-12T09:00:00Z"
   },
   {
@@ -189,8 +199,8 @@ export const artifactVersions: ArtifactVersion[] = [
     versionNumber: 2,
     contentType: "MARKDOWN",
     content:
-      "我支持有限场景使用 AI 监控，但必须满足透明告知、人工复核、数据最小化和保存期限要求。技术准确率不足时不应自动触发处罚。",
-    changeSummary: "根据同伴反馈补充了隐私和治理条件。",
+      "I support limited AI surveillance only if the school provides transparent notice, human review, data minimization, and clear retention limits. Low-confidence model output should never trigger automatic punishment.",
+    changeSummary: "Added privacy and governance conditions after peer feedback.",
     createdAt: "2026-05-12T11:00:00Z"
   },
   {
@@ -198,8 +208,9 @@ export const artifactVersions: ArtifactVersion[] = [
     artifactId: "art-b",
     versionNumber: 1,
     contentType: "MARKDOWN",
-    content: "AI 监控的核心风险是权力边界模糊。学生需要知情权、申诉权和数据删除机制。",
-    changeSummary: "初始隐私风险分析。",
+    content:
+      "The central risk of AI surveillance is blurry power boundaries. Students need notice, appeal rights, and a clear mechanism for deleting data.",
+    changeSummary: "Initial analysis of privacy risks.",
     createdAt: "2026-05-12T09:30:00Z"
   },
   {
@@ -207,8 +218,9 @@ export const artifactVersions: ArtifactVersion[] = [
     artifactId: "art-c",
     versionNumber: 1,
     contentType: "MARKDOWN",
-    content: "准确率受环境影响很大，因此治理方案不能把模型输出当成最终判断。",
-    changeSummary: "初始技术分析。",
+    content:
+      "Accuracy is strongly affected by the environment, so governance cannot treat model output as final judgment.",
+    changeSummary: "Initial technical analysis.",
     createdAt: "2026-05-12T09:35:00Z"
   },
   {
@@ -216,8 +228,9 @@ export const artifactVersions: ArtifactVersion[] = [
     artifactId: "art-d",
     versionNumber: 1,
     contentType: "MARKDOWN",
-    content: "长期被监控可能改变学生行为，让学生从学习者变成被持续评估的对象。",
-    changeSummary: "初始伦理视角。",
+    content:
+      "Long-term monitoring may change student behavior and turn learners into objects of continuous evaluation.",
+    changeSummary: "Initial ethical perspective.",
     createdAt: "2026-05-12T09:45:00Z"
   }
 ];
@@ -232,8 +245,9 @@ export const comprehensibilityChecks: ComprehensibilityCheck[] = [
     evidenceLinked: true,
     uncertaintyVisible: true,
     materialsLinked: true,
-    possibleMisunderstanding: "同伴可能以为我是支持全面监控，所以我补充了有限场景和治理条件。",
-    additionalMaterialNeeded: "需要补充数据保存期限的政策依据。"
+    possibleMisunderstanding:
+      "Peers might think I support broad surveillance, so I added limits, scenarios, and governance conditions.",
+    additionalMaterialNeeded: "I still need stronger policy evidence about data retention limits."
   }
 ];
 
@@ -244,11 +258,12 @@ export const peerUnderstandings: PeerUnderstanding[] = [
     artifactId: "art-a",
     authorId: "u-a",
     reviewerId: "u-b",
-    understoodCoreIdea: "A 不是支持全面监控，而是支持在有限场景下使用。",
-    understoodUncertainty: "A 不确定数据保存多久和误判责任。",
-    understoodEvidence: "A 用案例和准确率数据说明系统有安全收益，但也有条件限制。",
-    unclearParts: "还不清楚谁可以访问监控数据。",
-    discussionPotential: "可以把这个点放进小组治理机制。"
+    understoodCoreIdea: "Alex is not supporting blanket surveillance, but limited use in specific scenarios.",
+    understoodUncertainty: "Alex is unsure about retention periods and responsibility for false alerts.",
+    understoodEvidence:
+      "Alex uses the case and accuracy data to argue there may be safety benefits, but only under strict limits.",
+    unclearParts: "It is still unclear who can access the surveillance data.",
+    discussionPotential: "The group can turn this point into a governance mechanism."
   }
 ];
 
@@ -260,7 +275,8 @@ export const peerFeedback: PeerFeedback[] = [
     authorId: "u-a",
     reviewerId: "u-b",
     type: "EVIDENCE",
-    content: "你的安全逻辑比较清楚，但隐私治理还需要具体规则，比如数据保存期限和访问权限。"
+    content:
+      "Your safety logic is clear, but the privacy governance rules need more detail, such as retention limits and access permissions."
   },
   {
     id: "fb-d-a",
@@ -269,7 +285,7 @@ export const peerFeedback: PeerFeedback[] = [
     authorId: "u-a",
     reviewerId: "u-d",
     type: "CONNECTION",
-    content: "你的有限场景方案可以和我关于学生知情权的部分连接起来。"
+    content: "Your limited-use proposal connects well with my point about students' right to know when they are being monitored."
   }
 ];
 
@@ -281,7 +297,8 @@ export const revisions: Revision[] = [
     toVersionId: "ver-a-2",
     studentId: "u-a",
     reasonType: "PEER_FEEDBACK",
-    rationale: "B 指出隐私治理规则不够具体，所以我加入透明告知、人工复核和数据保存期限。",
+    rationale:
+      "Blair pointed out that privacy governance was not specific enough, so I added transparent notice, human review, and retention limits.",
     viewpointChanged: true
   }
 ];
@@ -291,7 +308,7 @@ export const workspaces: GroupWorkspace[] = [
     id: "ws-alpha",
     taskId: "task-surveillance",
     groupId: "group-alpha",
-    sharedQuestion: "在什么条件下，AI 校园监控可以被允许使用？",
+    sharedQuestion: "Under what conditions, if any, should AI campus surveillance be allowed?",
     status: "BUILDING"
   }
 ];
@@ -302,7 +319,7 @@ export const discussionMessages: GroupDiscussionMessage[] = [
     workspaceId: "ws-alpha",
     authorId: "u-b",
     moveType: "CHALLENGE",
-    content: "如果学生不知道数据保存多久，这个系统就不能算透明。",
+    content: "If students do not know how long the data is stored, the system cannot be considered transparent.",
     createdAt: "2026-05-12T12:00:00Z"
   },
   {
@@ -310,7 +327,8 @@ export const discussionMessages: GroupDiscussionMessage[] = [
     workspaceId: "ws-alpha",
     authorId: "u-c",
     moveType: "EVIDENCE",
-    content: "准确率数据表显示拥挤场景下误判会增加，所以不能自动处罚。",
+    content:
+      "The accuracy table shows more false alerts in crowded conditions, so model output should not automatically trigger punishment.",
     createdAt: "2026-05-12T12:10:00Z"
   },
   {
@@ -318,7 +336,8 @@ export const discussionMessages: GroupDiscussionMessage[] = [
     workspaceId: "ws-alpha",
     authorId: "u-d",
     moveType: "CONNECT",
-    content: "我们可以把知情权和申诉机制作为使用条件，而不是简单说支持或反对。",
+    content:
+      "We can make notice and appeals part of the usage conditions instead of saying only yes or no.",
     createdAt: "2026-05-12T12:18:00Z"
   }
 ];
@@ -327,20 +346,20 @@ export const sharedEvidence: SharedEvidence[] = [
   {
     id: "ev-policy",
     workspaceId: "ws-alpha",
-    title: "数据最小化原则",
-    description: "采集的数据应限制在完成明确目的所需范围内。",
+    title: "Data Minimization Principle",
+    description: "Collected data should be limited to what is necessary for a clearly defined purpose.",
     addedById: "u-b",
     verificationStatus: "VERIFIED",
-    relatedClaim: "学校不能无限制保存学生监控数据。"
+    relatedClaim: "Schools should not store student surveillance data indefinitely."
   },
   {
     id: "ev-accuracy",
     workspaceId: "ws-alpha",
-    title: "拥挤场景识别准确率下降",
-    description: "数据表显示人群密度增加会降低识别稳定性。",
+    title: "Accuracy Drops in Crowded Conditions",
+    description: "The data table shows that higher crowd density reduces recognition stability.",
     addedById: "u-c",
     verificationStatus: "USED",
-    relatedClaim: "模型输出不能直接作为处罚依据。"
+    relatedClaim: "Model output should not be used directly as the basis for punishment."
   }
 ];
 
@@ -348,8 +367,9 @@ export const disagreements: Disagreement[] = [
   {
     id: "dis-safe-privacy",
     workspaceId: "ws-alpha",
-    title: "安全收益是否足以支持部署？",
-    description: "A 更重视安全响应，B 和 D 更担心隐私与被观察感。小组正在转向条件化方案。",
+    title: "Are safety benefits strong enough to justify deployment?",
+    description:
+      "Alex focuses on safety response, while Blair and Drew are more concerned about privacy and the feeling of being watched. The group is moving toward a conditional proposal.",
     status: "INTEGRATED",
     createdById: "u-b"
   }
@@ -359,8 +379,9 @@ export const groupDecisions: GroupDecision[] = [
   {
     id: "decision-1",
     workspaceId: "ws-alpha",
-    title: "采用条件化立场",
-    rationale: "小组不再二选一，而是提出限定场景、透明告知、人工复核、申诉机制和保存期限。",
+    title: "Adopt a Conditional Position",
+    rationale:
+      "The group will not frame the answer as a simple yes or no. The recommendation will require limited scenarios, transparent notice, human review, appeals, and retention limits.",
     createdById: "u-d"
   }
 ];
@@ -369,10 +390,10 @@ export const sharedArtifacts: SharedArtifact[] = [
   {
     id: "shared-alpha",
     workspaceId: "ws-alpha",
-    title: "AI 校园监控治理建议报告",
+    title: "AI Campus Surveillance Governance Recommendation",
     status: "DRAFT",
     content:
-      "## 小组立场\n\nAI 校园监控不应被全面部署。只有在限定场景、透明告知、数据最小化、人工复核、保存期限和申诉机制明确的情况下，才可以作为安全辅助工具使用。\n\n## 仍待解决\n\n谁有权访问监控数据，以及学生如何有效申诉。"
+      "## Group Position\n\nAI campus surveillance should not be deployed broadly. It may be used only as a safety support tool when the school defines limited scenarios, transparent notice, data minimization, human review, retention limits, and an appeal process.\n\n## Still Unresolved\n\nWho has permission to access surveillance data, and how can students appeal effectively?"
   }
 ];
 
@@ -383,7 +404,7 @@ export const contributionLinks: ContributionLink[] = [
     contributorId: "u-a",
     sourceType: "PERSONAL_ARTIFACT",
     sourceId: "art-a",
-    description: "有限场景使用的框架进入小组最终立场。"
+    description: "The limited-use framework from Alex's artifact became part of the group position."
   },
   {
     id: "link-b",
@@ -391,7 +412,7 @@ export const contributionLinks: ContributionLink[] = [
     contributorId: "u-b",
     sourceType: "EVIDENCE",
     sourceId: "ev-policy",
-    description: "数据最小化原则进入治理条件。"
+    description: "The data minimization principle became one of the governance conditions."
   }
 ];
 
@@ -402,8 +423,9 @@ export const evidenceEpisodes: EvidenceEpisode[] = [
     groupId: "group-alpha",
     studentId: "u-a",
     type: "REVISION_FROM_FEEDBACK",
-    title: "A 根据同伴反馈补充治理条件",
-    description: "A 从只强调安全收益，修正为支持有限场景并加入透明告知、人工复核和保存期限。",
+    title: "Alex added governance conditions after peer feedback",
+    description:
+      "Alex revised an argument that only emphasized safety benefits into a limited-use position with transparent notice, human review, and retention limits.",
     sourceType: "Revision",
     sourceId: "rev-a",
     createdAt: "2026-05-12T11:05:00Z"
@@ -413,8 +435,9 @@ export const evidenceEpisodes: EvidenceEpisode[] = [
     taskId: "task-surveillance",
     groupId: "group-alpha",
     type: "DISAGREEMENT_INTEGRATED",
-    title: "小组将支持/反对分歧转化为条件化治理方案",
-    description: "围绕安全与隐私的分歧没有被简单投票解决，而是进入最终方案的边界条件。",
+    title: "The group turned a support-versus-oppose disagreement into a conditional governance plan",
+    description:
+      "The safety-versus-privacy disagreement was not resolved by a simple vote. It became a set of boundary conditions in the final proposal.",
     sourceType: "Disagreement",
     sourceId: "dis-safe-privacy",
     createdAt: "2026-05-12T12:25:00Z"

@@ -10,33 +10,33 @@ export default function TeacherTasksPage() {
     <AppShell mode="teacher">
       <div className="tasks-welcome" style={{ background: "linear-gradient(135deg, #111827 0%, #1a3a4f 100%)" }}>
         <div className="tasks-welcome-text">
-          <div className="tasks-welcome-eyebrow">教师端 · 2026 春季班</div>
-          <h1>探究任务管理</h1>
-          <p>创建任务、查看进度，把过程数据转化为可用的教学反馈</p>
+          <div className="tasks-welcome-eyebrow">Teacher Portal / Spring 2026 Cohort</div>
+          <h1>Inquiry Task Management</h1>
+          <p>Create tasks, review progress, and turn process data into actionable teaching feedback.</p>
         </div>
         <div className="tasks-stats-row">
           <div className="tasks-stat">
             <div className="tasks-stat-num">{tasks.length}</div>
-            <div className="tasks-stat-label">进行中任务</div>
+            <div className="tasks-stat-label">Active Tasks</div>
           </div>
           <div className="tasks-stat">
             <div className="tasks-stat-num">{activeStudents}</div>
-            <div className="tasks-stat-label">参与学生</div>
+            <div className="tasks-stat-label">Students</div>
           </div>
           <div className="tasks-stat">
             <div className="tasks-stat-num">{groups.length}</div>
-            <div className="tasks-stat-label">协作小组</div>
+            <div className="tasks-stat-label">Groups</div>
           </div>
         </div>
       </div>
 
       <div className="topbar" style={{ marginBottom: 20 }}>
         <div>
-          <h2 style={{ margin: 0 }}>所有任务</h2>
+          <h2 style={{ margin: 0 }}>All Tasks</h2>
         </div>
         <button className="btn" type="button">
           <Plus size={17} />
-          <span>新建任务</span>
+          <span>New Task</span>
         </button>
       </div>
 
@@ -61,25 +61,25 @@ export default function TeacherTasksPage() {
                     {group && (
                       <span className="task-meta-chip">
                         <Users size={12} />
-                        {activeStudents} 名学生
+                        {activeStudents} students
                       </span>
                     )}
                     <span className="task-meta-chip">
                       <Calendar size={12} />
-                      截止 {task.dueDate}
+                      Due {task.dueDate}
                     </span>
                   </div>
                   <h2>{task.title}</h2>
                 </div>
 
                 <div className="task-card-inquiry">
-                  <strong>核心探究问题</strong>
+                  <strong>Core Inquiry Question</strong>
                   <p>{task.inquiryQuestion}</p>
                 </div>
 
                 <div className="task-card-footer">
                   <div className="task-progress-bar">
-                    <div className="task-progress-label">当前阶段：{task.currentStage === "group" ? "小组协作" : task.currentStage}</div>
+                    <div className="task-progress-label">Current Stage: {task.currentStage === "group" ? "Group Collaboration" : task.currentStage}</div>
                     <div className="task-progress-track">
                       <div
                         className="task-progress-fill"
@@ -89,10 +89,10 @@ export default function TeacherTasksPage() {
                   </div>
                   <div className="row">
                     <Link className="btn secondary" href={`/teacher/tasks/${task.id}/groups/group-alpha`}>
-                      <span>小组过程</span>
+                      <span>Group Process</span>
                     </Link>
                     <Link className="btn" href={`/teacher/tasks/${task.id}/dashboard`}>
-                      <span>查看看板</span>
+                      <span>View Dashboard</span>
                       <ArrowRight size={17} />
                     </Link>
                   </div>

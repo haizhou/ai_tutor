@@ -40,8 +40,8 @@ export default async function PeerUnderstandingPage({ params }: PageProps) {
       content: version.content,
       uncertainty: inquiry.uncertainties.join("；"),
       evidence: materials.length
-        ? `TA 主要引用了《${materials.map((material) => material.title).join("》《")}》，需要看这些材料如何支持 TA 的观点。`
-        : "TA 暂时没有关联材料，需要先询问 TA 的证据来源。",
+        ? `This peer mainly cited ${materials.map((material) => `"${material.title}"`).join(", ")}. Check how these sources support the peer's viewpoint.`
+        : "This peer has not linked materials yet. Ask about the evidence source first.",
       materials
     };
   });
@@ -54,20 +54,20 @@ export default async function PeerUnderstandingPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>理解原则</summary>
+              <summary>Understanding Principle</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <p>先理解，再反馈。你需要能用自己的话复述同伴观点，才进入同伴反馈。</p>
+                  <p>Understand first, then give feedback. Restate the peer's view in your own words before responding.</p>
                 </div>
               </div>
             </details>
           </div>
           <div className="context-section">
             <details>
-              <summary>小测试会检查</summary>
+              <summary>Mini Check Covers</summary>
               <div className="context-section-content">
                 <div className="context-card">
-                  <p>核心观点、不确定点、反馈前是否完成理解。</p>
+                  <p>Core viewpoint, uncertainty, and whether understanding was completed before feedback.</p>
                 </div>
               </div>
             </details>

@@ -1,5 +1,4 @@
-import { AssistPrompt, AssistSuggestion } from "@/types/domain";
-import { TaskStage } from "@/types/domain";
+import { AssistPrompt, AssistSuggestion, TaskStage } from "@/types/domain";
 
 export interface StageCoach {
   role: string;
@@ -10,64 +9,74 @@ export interface StageCoach {
 
 const stageCoaches: Record<TaskStage, StageCoach> = {
   overview: {
-    role: "探究环境助教",
-    message: "我会陪你走完整个探究流程，但不会替你给最终答案。先确认任务问题、材料范围和最终产出。",
-    nudges: ["把任务理解成一个需要协商的问题，而不是一道选择题。"],
-    actions: ["识别任务边界", "查看材料", "标记疑问"]
+    role: "Inquiry Environment Coach",
+    message:
+      "I will help you move through the inquiry process, but I will not give the final answer for you. Start by clarifying the task question, the material scope, and the final product.",
+    nudges: ["Treat the task as a negotiated inquiry problem, not as a simple multiple-choice question."],
+    actions: ["Identify task boundaries", "Review materials", "Mark questions"]
   },
   materials: {
-    role: "材料阅读助教",
-    message: "阅读时我会帮你区分事实、观点和证据。先记录材料如何影响你的判断。",
-    nudges: ["不要只摘结论，记下这条材料支持或挑战了哪个观点。"],
-    actions: ["提取关键证据", "标记待验证", "连接个人观点"]
+    role: "Materials Reading Coach",
+    message:
+      "While you read, I will help you distinguish facts, claims, and evidence. Record how each source affects your judgment.",
+    nudges: ["Do not only copy conclusions. Note which viewpoint each source supports or challenges."],
+    actions: ["Extract key evidence", "Mark items to verify", "Connect to your viewpoint"]
   },
   inquiry: {
-    role: "个人预探究助教",
-    message: "我会通过追问帮助你形成自己的初始 thinking state，而不是直接生成答案。",
-    nudges: ["如果你的观点已经很确定，试着写出最可能推翻它的反例。"],
-    actions: ["追问假设", "暴露不确定", "扩展 stakeholder"]
+    role: "Personal Pre-Inquiry Coach",
+    message:
+      "I will use questions to help you form your own initial thinking state instead of generating an answer directly.",
+    nudges: ["If your view already feels certain, write the strongest counterexample that could challenge it."],
+    actions: ["Question assumptions", "Surface uncertainty", "Expand stakeholders"]
   },
   artifact: {
-    role: "表达助教",
-    message: "我会帮你把脑子里的想法变成别人可以理解的作品。重点是表达你的 reasoning，不是包装答案。",
-    nudges: ["如果同伴只能看一个部分，哪个图、例子或段落最能代表你的想法？"],
-    actions: ["梳理结构", "补齐跳步", "转换表达形式"]
+    role: "Expression Coach",
+    message:
+      "I will help you turn what is in your head into an artifact someone else can understand. The goal is to express your reasoning, not package a final answer.",
+    nudges: ["If a peer could see only one part, which diagram, example, or paragraph would best represent your thinking?"],
+    actions: ["Organize structure", "Fill logic gaps", "Change expression format"]
   },
   comprehensibility: {
-    role: "可理解性检查助教",
-    message: "我会站在同伴视角检查：他们能不能理解你的观点、证据和不确定点。",
-    nudges: ["把容易被误解的地方提前说出来，会让后面的反馈更有质量。"],
-    actions: ["检查背景", "检查证据连接", "建议补充材料"]
+    role: "Comprehensibility Check Coach",
+    message:
+      "I will check from a peer's perspective whether they can understand your viewpoint, evidence, and uncertainty.",
+    nudges: ["Name likely misunderstandings early so later feedback becomes more useful."],
+    actions: ["Check background", "Check evidence links", "Suggest added materials"]
   },
   "peer-understanding": {
-    role: "同伴理解助教",
-    message: "我会帮助你先进入同伴的思路，再提出问题。这里的目标是理解，不是马上评判。",
-    nudges: ["先复述对方观点，再写你没理解的地方。"],
-    actions: ["生成阅读路径", "定位关键材料", "提出澄清问题"]
+    role: "Peer Understanding Coach",
+    message:
+      "I will help you enter a peer's line of thinking before asking questions. The goal here is understanding, not immediate judgment.",
+    nudges: ["Restate the author's view first, then write what you still do not understand."],
+    actions: ["Generate reading path", "Locate key materials", "Ask clarifying questions"]
   },
   feedback: {
-    role: "反馈助教",
-    message: "我会把笼统反馈推进成可行动反馈：指出价值、证据缺口、观点连接和修正建议。",
-    nudges: ["把“很好”改成“好在哪里、为什么、还能怎么更清楚”。"],
-    actions: ["提升反馈质量", "区分反馈类型", "避免替人下判断"]
+    role: "Feedback Coach",
+    message:
+      "I will help turn rough reactions into actionable feedback by naming value, evidence gaps, viewpoint connections, and revision suggestions.",
+    nudges: ["Turn 'good job' into what is strong, why it is strong, and how it could be clearer."],
+    actions: ["Improve feedback quality", "Separate feedback types", "Avoid judging for someone else"]
   },
   revision: {
-    role: "修正助教",
-    message: "我会帮助你说明为什么修改。修正理由本身就是重要学习证据。",
-    nudges: ["每次修改都尽量连接到一条反馈、一个证据或一次观点变化。"],
-    actions: ["追踪来源", "说明理由", "记录观点变化"]
+    role: "Revision Coach",
+    message:
+      "I will help you explain why you revised. The reason for a revision is itself important learning evidence.",
+    nudges: ["Connect each change to feedback, evidence, or a viewpoint shift whenever possible."],
+    actions: ["Trace sources", "Explain reasons", "Record viewpoint change"]
   },
   group: {
-    role: "讨论助教",
-    message: "我会帮助小组看见观点关系、证据缺口和未解决分歧，但最终决定必须由小组做出。",
-    nudges: ["不要急着统一立场，先把分歧变成可讨论的问题。"],
-    actions: ["整理观点地图", "显化分歧", "提醒证据验证"]
+    role: "Discussion Coach",
+    message:
+      "I will help the group notice viewpoint relationships, evidence gaps, and unresolved disagreements, but final decisions must come from the group.",
+    nudges: ["Do not rush to unify the position. First turn disagreement into discussable questions."],
+    actions: ["Map viewpoints", "Make disagreement visible", "Prompt evidence verification"]
   },
   reflection: {
-    role: "反思助教",
-    message: "我会帮助你回看观点如何变化、谁影响了你、哪些问题仍未解决。",
-    nudges: ["好的反思不是总结结果，而是解释你的理解如何发生变化。"],
-    actions: ["回看轨迹", "连接证据", "生成下一步计划"]
+    role: "Reflection Coach",
+    message:
+      "I will help you review how your viewpoint changed, who influenced you, and which questions remain unresolved.",
+    nudges: ["Strong reflection explains how your understanding changed, not only what result you reached."],
+    actions: ["Review trajectory", "Connect evidence", "Generate next steps"]
   }
 };
 
@@ -77,10 +86,10 @@ export function getStageCoach(stage: TaskStage): StageCoach {
 
 export function getInquiryPrompts(): AssistPrompt[] {
   return [
-    { id: "p1", label: "观点", prompt: "你目前倾向什么观点？为什么？" },
-    { id: "p2", label: "不确定", prompt: "哪一点你还没有把握？" },
-    { id: "p3", label: "证据", prompt: "你的判断依赖了哪些材料或证据？" },
-    { id: "p4", label: "反驳", prompt: "如果有人不同意你，可能会从哪里反驳？" }
+    { id: "p1", label: "Viewpoint", prompt: "What view do you currently lean toward, and why?" },
+    { id: "p2", label: "Uncertainty", prompt: "Which part are you still unsure about?" },
+    { id: "p3", label: "Evidence", prompt: "Which materials or evidence does your judgment rely on?" },
+    { id: "p4", label: "Counterargument", prompt: "If someone disagreed with you, where might they challenge your reasoning?" }
   ];
 }
 
@@ -88,35 +97,35 @@ export function getComprehensibilitySuggestions(): AssistSuggestion[] {
   return [
     {
       id: "c1",
-      title: "补足背景",
-      detail: "检查同伴是否需要先了解术语、案例或场景，才能理解你的观点。"
+      title: "Add Background",
+      detail: "Check whether peers need a term, case, or scenario explained before they can understand your viewpoint."
     },
     {
       id: "c2",
-      title: "连接证据",
-      detail: "说明证据如何支持你的结论，避免只把材料堆在作品旁边。"
+      title: "Connect Evidence",
+      detail: "Explain how the evidence supports your conclusion instead of simply placing sources next to the artifact."
     },
     {
       id: "c3",
-      title: "暴露不确定点",
-      detail: "把仍然不确定的地方写出来，它会成为小组讨论的入口。"
+      title: "Show Uncertainty",
+      detail: "Write down what is still uncertain. It can become an entry point for group discussion."
     }
   ];
 }
 
 export function getPeerUnderstandingPrompts(): AssistPrompt[] {
   return [
-    { id: "u1", label: "先复述", prompt: "先用自己的话复述作者的核心观点。" },
-    { id: "u2", label: "找依据", prompt: "指出作者最依赖的证据或材料。" },
-    { id: "u3", label: "留问题", prompt: "记录你还没有理解的地方，而不是马上评价。" }
+    { id: "u1", label: "Restate First", prompt: "Restate the author's core viewpoint in your own words." },
+    { id: "u2", label: "Find Evidence", prompt: "Identify the evidence or material the author relies on most." },
+    { id: "u3", label: "Leave Questions", prompt: "Record what you still do not understand before evaluating the work." }
   ];
 }
 
 export function getFeedbackPrompts(): AssistPrompt[] {
   return [
-    { id: "f1", label: "具体价值", prompt: "你从对方作品中学到了什么具体想法？" },
-    { id: "f2", label: "证据建议", prompt: "哪一处需要更多材料、数据或案例支持？" },
-    { id: "f3", label: "观点连接", prompt: "对方观点和你的观点有什么连接或冲突？" }
+    { id: "f1", label: "Specific Value", prompt: "What specific idea did you learn from the other person's artifact?" },
+    { id: "f2", label: "Evidence Suggestion", prompt: "Where would more material, data, or examples make the argument stronger?" },
+    { id: "f3", label: "Viewpoint Connection", prompt: "How does their viewpoint connect or conflict with yours?" }
   ];
 }
 
@@ -124,18 +133,18 @@ export function getGroupSummarySuggestions(): AssistSuggestion[] {
   return [
     {
       id: "g1",
-      title: "当前共同问题",
-      detail: "小组已经把问题从是否部署，推进到什么条件下可以使用。"
+      title: "Current Shared Question",
+      detail: "The group has moved from whether to deploy surveillance toward the conditions under which it could be used."
     },
     {
       id: "g2",
-      title: "主要分歧",
-      detail: "安全收益、隐私边界和学生知情权是当前最关键的协商点。"
+      title: "Main Disagreement",
+      detail: "Safety benefits, privacy boundaries, and students' right to know are the current negotiation points."
     },
     {
       id: "g3",
-      title: "下一步",
-      detail: "建议把数据访问权限和申诉机制写入共同产出。"
+      title: "Next Step",
+      detail: "Add data access permissions and an appeal process to the shared output."
     }
   ];
 }

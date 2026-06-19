@@ -22,19 +22,19 @@ export default async function ComprehensibilityPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>发布包</summary>
+              <summary>Publishing Package</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <span className="badge green">作品</span>
+                  <span className="badge green">Artifact</span>
                   <h3>{artifact.title}</h3>
-                  <p>同伴会先看到你的作品、重点理解问题和辅助材料。</p>
+                  <p>Peers will first see your artifact, focus question, and supporting materials.</p>
                 </div>
               </div>
             </details>
           </div>
           <div className="context-section">
             <details>
-              <summary>辅助材料</summary>
+              <summary>Supporting Materials</summary>
               <div className="context-section-content">
                 {materials.map((material) => (
                   <div className="context-card" key={material.id}>

@@ -35,73 +35,73 @@ const stagePersonas: Record<
   }
 > = {
   overview: {
-    stageName: "学习概览",
+    stageName: "Learning Overview",
     name: "Navigator",
-    role: "路径规划助教",
-    line: "帮你看清今天的位置、目标和下一步。",
+    role: "Path Planning Coach",
+    line: "Helps you see today's position, goal, and next step.",
     icon: <Bot size={22} />
   },
   materials: {
-    stageName: "材料阅读",
+    stageName: "Read Materials",
     name: "Luma",
-    role: "材料导读助教",
-    line: "带你抓住证据、立场和材料之间的关系。",
+    role: "Materials Guide",
+    line: "Helps you connect evidence, positions, and source context.",
     icon: <BookOpen size={22} />
   },
   inquiry: {
-    stageName: "个人预探究",
+    stageName: "Personal Pre-Inquiry",
     name: "Quinn",
-    role: "追问助教",
-    line: "不断追问边界、假设和不确定点。",
+    role: "Questioning Coach",
+    line: "Keeps asking about boundaries, assumptions, and uncertainties.",
     icon: <Search size={22} />
   },
   artifact: {
-    stageName: "个人表达",
+    stageName: "Personal Expression",
     name: "Muse",
-    role: "表达助教",
-    line: "把你的思考整理成别人看得懂的作品。",
+    role: "Expression Coach",
+    line: "Turns your thinking into an artifact other people can understand.",
     icon: <Sparkles size={22} />
   },
   comprehensibility: {
-    stageName: "可理解性检查",
+    stageName: "Comprehensibility Check",
     name: "Clarity",
-    role: "读者视角助教",
-    line: "站在同伴视角检查哪里还不够清楚。",
+    role: "Reader Perspective Coach",
+    line: "Checks what might still be unclear from a peer reader's perspective.",
     icon: <Eye size={22} />
   },
   "peer-understanding": {
-    stageName: "同伴理解",
+    stageName: "Peer Understanding",
     name: "Echo",
-    role: "共读助教",
-    line: "先帮你读懂别人，再进入评价和反馈。",
+    role: "Shared Reading Coach",
+    line: "Helps you understand someone else before evaluating or responding.",
     icon: <MessageSquare size={22} />
   },
   feedback: {
-    stageName: "同伴反馈",
+    stageName: "Peer Feedback",
     name: "Forge",
-    role: "反馈助教",
-    line: "把直觉反馈打磨成具体、友好、可行动的建议。",
+    role: "Feedback Coach",
+    line: "Shapes first reactions into specific, kind, actionable feedback.",
     icon: <PencilLine size={22} />
   },
   revision: {
-    stageName: "个人修正",
+    stageName: "Personal Revision",
     name: "Nova",
-    role: "修订助教",
-    line: "帮你判断哪些反馈值得吸收，怎样改得更清楚。",
+    role: "Revision Coach",
+    line: "Helps you decide which feedback to absorb and how to revise clearly.",
     icon: <RefreshCw size={22} />
   },
   group: {
-    stageName: "小组协作",
+    stageName: "Group Collaboration",
     name: "Orbit",
-    role: "协作助教",
-    line: "关注观点整合、分歧处理和共同产出质量。",
+    role: "Collaboration Coach",
+    line: "Keeps attention on viewpoint integration, disagreement work, and shared output quality.",
     icon: <UsersRound size={22} />
   },
   reflection: {
-    stageName: "最终反思",
+    stageName: "Final Reflection",
     name: "Sage",
-    role: "反思助教",
-    line: "带你回看观点如何变化，以及 AI 在哪里真正帮到了你。",
+    role: "Reflection Coach",
+    line: "Helps you see how your viewpoint changed and where AI actually helped.",
     icon: <Lightbulb size={22} />
   }
 };
@@ -118,9 +118,9 @@ export function StudioShell({ task, stage, children, context }: StudioShellProps
               {persona.icon}
             </div>
             <div>
-              <div className="eyebrow">AI 学习工作室</div>
+              <div className="eyebrow">AI Learning Studio</div>
               <h1>{persona.stageName}</h1>
-              <p>{persona.name} · {persona.role}</p>
+              <p>{persona.name} / {persona.role}</p>
             </div>
           </div>
 
@@ -135,14 +135,14 @@ export function StudioShell({ task, stage, children, context }: StudioShellProps
           </div>
 
           <div className="studio-actions">
-            <span className="badge violet">当前项目</span>
+            <span className="badge violet">Current Project</span>
             <span className="badge">
               <CalendarDays size={15} />
               {task.dueDate}
             </span>
             <Link className="btn secondary" href="/student/tasks">
               <CheckCircle2 size={16} />
-              <span>任务列表</span>
+              <span>Task List</span>
             </Link>
           </div>
         </header>
@@ -165,7 +165,7 @@ export function CoachTurn({ children, student = false }: { children: ReactNode; 
         </div>
       ) : null}
       <div className="coach-bubble">{children}</div>
-      {student ? <div className="coach-avatar">你</div> : null}
+      {student ? <div className="coach-avatar">You</div> : null}
     </div>
   );
 }

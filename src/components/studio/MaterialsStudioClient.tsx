@@ -24,7 +24,7 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
     return used.map(([id, value]) => {
       const material = materials.find((item) => item.id === id);
       return {
-        title: material?.title ?? "材料",
+        title: material?.title ?? "Material",
         note: value
       };
     });
@@ -43,7 +43,7 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              这一阶段先读材料，不急着给结论。你每读一份材料，只需要记录：它支持什么、挑战什么、让你产生什么问题。
+              Start by reading the materials before rushing to a conclusion. For each source, record what it supports, what it challenges, and what question it raises for you.
             </div>
           </div>
 
@@ -68,22 +68,22 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
             <div className="generated-card">
               <div className="generated-card-header">
                 <div>
-                  <div className="eyebrow">当前阅读</div>
+                  <div className="eyebrow">Current Reading</div>
                   <h2>{selected.title}</h2>
                 </div>
                 <span className="badge">{selected.type}</span>
               </div>
               <div className="generated-card-body">
                 <div className="spotlight-card">
-                  <strong>AI 阅读引导</strong>
+                  <strong>AI Reading Guide</strong>
                   <p>
-                    阅读这份材料时，优先找出它和“安全收益、隐私治理、学生权利”之间的关系。不要只摘结论，记录它如何影响你的判断。
+                    As you read, look for how this source connects to safety benefits, privacy governance, and student rights. Do not only summarize the conclusion; record how it changes your judgment.
                   </p>
                 </div>
                 <p>{selected.description}</p>
                 {selectedNote ? (
                   <div className="thinking-card">
-                    <strong>我的阅读笔记</strong>
+                    <strong>My Reading Note</strong>
                     <p>{selectedNote}</p>
                   </div>
                 ) : null}
@@ -95,7 +95,7 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
             <div className="coach-turn">
               <div className="coach-avatar">AI</div>
               <div className="coach-bubble">
-                已记录 {readingSummary.length} 条阅读笔记。你可以继续读材料，或生成阅读摘要进入个人预探究。
+                You have saved {readingSummary.length} reading note(s). You can keep reading or generate a reading summary for personal pre-inquiry.
               </div>
             </div>
           ) : null}
@@ -103,7 +103,7 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
           <div className="row">
             <button className="btn secondary" onClick={() => setSummaryVisible(true)} type="button">
               <CheckCircle2 size={16} />
-              <span>生成阅读摘要</span>
+              <span>Generate Reading Summary</span>
             </button>
           </div>
 
@@ -111,10 +111,10 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
             <div className="generated-card">
               <div className="generated-card-header">
                 <div>
-                  <div className="eyebrow">AI 生成</div>
-                  <h2>阅读摘要</h2>
+                  <div className="eyebrow">AI Generated</div>
+                  <h2>Reading Summary</h2>
                 </div>
-                <span className="badge green">可带入预探究</span>
+                <span className="badge green">Ready for Pre-Inquiry</span>
               </div>
               <div className="generated-card-body">
                 {readingSummary.length ? (
@@ -126,14 +126,14 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
                   ))
                 ) : (
                   <div className="thinking-card">
-                    <strong>还没有笔记</strong>
-                    <p>先选择一份材料并写下你的理解，再生成摘要会更有意义。</p>
+                    <strong>No Notes Yet</strong>
+                    <p>Select a material and write your understanding first. The summary will be more useful after you add notes.</p>
                   </div>
                 )}
               </div>
               <div className="generated-actions">
                 <Link className="btn" href={`/student/tasks/${taskId}/inquiry`}>
-                  <span>进入个人预探究</span>
+                  <span>Go to Personal Pre-Inquiry</span>
                   <ArrowRight size={17} />
                 </Link>
               </div>
@@ -150,12 +150,12 @@ export function MaterialsStudioClient({ taskId, materials }: MaterialsStudioClie
             onKeyDown={(event) => {
               if (event.key === "Enter") saveNote();
             }}
-            placeholder="写一句阅读笔记：这份材料支持/挑战了什么？"
+            placeholder="Write a reading note: what does this source support or challenge?"
             value={note}
           />
           <button className="btn" onClick={saveNote} type="button">
             <Send size={16} />
-            <span>记录</span>
+            <span>Save</span>
           </button>
         </div>
       </div>

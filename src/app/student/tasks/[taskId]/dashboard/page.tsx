@@ -1,5 +1,20 @@
 import Link from "next/link";
-import { ArrowUpRight, Bell, CalendarDays, CheckCircle2, Clock3, Search, SlidersHorizontal, UsersRound } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bell,
+  BookOpen,
+  CalendarDays,
+  CheckCircle2,
+  Clock3,
+  FileText,
+  MessageSquareText,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Target,
+  UsersRound
+} from "lucide-react";
 import { StudentWorkspaceShell } from "@/components/layout/StudentWorkspaceShell";
 import { getCurrentStudent, getTask } from "@/lib/mock-data";
 
@@ -8,7 +23,7 @@ interface PageProps {
 }
 
 const weeklyBars = [42, 58, 36, 62, 48, 72, 54, 66, 40, 60, 34, 50, 58, 68, 44, 38, 62, 52];
-const monthLabels = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const trajectoryBlocks = [
   ["low", "violet"], ["mid", "lime"], ["high", "lime"], ["low", "violet"], ["mid", "lime"], ["high", "lime"],
   ["low", "violet"], ["mid", "lime"], ["mid", "lime"], ["low", "violet"], ["high", "lime"], ["mid", "lime"]
@@ -18,30 +33,37 @@ export default async function StudentDashboardPage({ params }: PageProps) {
   const { taskId } = await params;
   const task = getTask(taskId)!;
   const student = getCurrentStudent();
-  const displayName = student.name.replace(" 同学", "");
+  const displayName = student.name;
 
   return (
     <StudentWorkspaceShell activeArea="home" taskId={taskId}>
       <div className="student-dashboard analytics-home calm-dashboard">
         <header className="analytics-hero">
-          <h1>欢迎回来，{displayName}</h1>
+          <div className="student-dashboard-hero-copy">
+            <h1>Welcome back, {displayName}</h1>
+            <p>Peer feedback is open. Strengthen your claim with one verified source before the Alpha Group meeting.</p>
+          </div>
           <div className="analytics-toolbar">
-            <Link className="round-icon" href={`/student/tasks/${taskId}/resources`} aria-label="搜索资源"><Search size={18} /></Link>
-            <Link className="round-icon" href={`/student/tasks/${taskId}/dashboard`} aria-label="筛选"><SlidersHorizontal size={18} /></Link>
+            <Link className="round-icon" href={`/student/tasks/${taskId}/resources`} aria-label="Search resources"><Search size={18} /></Link>
+            <Link className="round-icon" href={`/student/tasks/${taskId}/dashboard`} aria-label="Filter"><SlidersHorizontal size={18} /></Link>
             <Link className="dashboard-date" href={`/student/tasks/${taskId}/materials`}>
               <CalendarDays size={17} />
-              <span>本周</span>
+              <span>This Week</span>
             </Link>
-            <Link className="round-icon" href={`/student/tasks/${taskId}/community`} aria-label="通知"><Bell size={18} /></Link>
+            <Link className="round-icon" href={`/student/tasks/${taskId}/community`} aria-label="Notifications"><Bell size={18} /></Link>
           </div>
         </header>
 
         <section className="analytics-top-grid calm-top-grid">
           <article className="analytics-card new-learning-card">
             <Link className="card-action" href={`/student/tasks/${taskId}/materials`}><ArrowUpRight size={18} /></Link>
-            <h2>本周学习</h2>
+            <h2>Weekly Learning</h2>
             <div className="analytics-big-number">97</div>
-            <p>分钟专注 · 比上周多 12%</p>
+            <p>focused minutes / 12% more than last week</p>
+            <div className="student-metric-row">
+              <span><Sparkles size={14} />5 day streak</span>
+              <span><FileText size={14} />3 notes linked</span>
+            </div>
             <div className="rhythm-chart" aria-hidden="true">
               {weeklyBars.map((height, index) => (
                 <span key={index} style={{ height: `${height}%` }} />
@@ -52,17 +74,22 @@ export default async function StudentDashboardPage({ params }: PageProps) {
           <article className="analytics-card progress-table-card calm-progress-card">
             <div className="between">
               <div>
-                <h2>阶段进展</h2>
-                <p>4 个阶段正在形成学习证据</p>
+                <h2>Stage Progress</h2>
+                <p>4 stages are producing learning evidence</p>
               </div>
               <Link className="card-action inline-action" href={`/student/tasks/${taskId}/materials`}><ArrowUpRight size={18} /></Link>
             </div>
+            <div className="student-stage-summary-strip">
+              <span><CheckCircle2 size={14} />Current: Peer Feedback</span>
+              <span><Target size={14} />Next: Group Discussion</span>
+              <span><ShieldCheck size={14} />Evidence: 2/3 linked</span>
+            </div>
             <div className="progress-table">
               {[
-                ["材", "材料阅读", "05/12", "3 份材料", "完成"],
-                ["表", "个人表达", "05/13", "流程图草稿", "进行中"],
-                ["馈", "同伴反馈", "05/14", "2 条反馈", "待完成"],
-                ["会", "会议讨论", "05/15", "Alpha 小组", "准备中"]
+                ["M", "Material Reading", "05/12", "3 materials", "Done"],
+                ["E", "Personal Expression", "05/13", "Flowchart draft", "In Progress"],
+                ["F", "Peer Feedback", "05/14", "2 feedback items", "Pending"],
+                ["G", "Group Discussion", "05/15", "Alpha Group", "Preparing"]
               ].map(([abbr, name, date, value, status], index) => (
                 <div className="progress-row" key={name}>
                   <span className="mini-avatar">{abbr}</span>
@@ -77,32 +104,32 @@ export default async function StudentDashboardPage({ params }: PageProps) {
 
           <article className="analytics-card schedule-card">
             <Link className="card-action" href={`/student/tasks/${taskId}/group`}><ArrowUpRight size={18} /></Link>
-            <h2>课程表</h2>
+            <h2>Schedule</h2>
             <div className="schedule-mini-list">
-              <div><strong>09:30</strong><span>材料阅读与预探究</span></div>
-              <div><strong>13:00</strong><span>同伴理解与反馈</span></div>
-              <div><strong>15:20</strong><span>Alpha 小组会议</span></div>
+              <div><strong>09:30</strong><span>Material reading and pre-inquiry <small>Source review</small></span></div>
+              <div><strong>13:00</strong><span>Peer understanding and feedback <small>Reply to Blair</small></span></div>
+              <div><strong>15:20</strong><span>Alpha group meeting <small>Bring appeal rule</small></span></div>
             </div>
           </article>
         </section>
 
         <section className="analytics-comparison calm-comparison">
           <div className="comparison-copy">
-            <h2>学习轨迹对比</h2>
-            <p>已完成阶段：12</p>
-            <strong>75.000</strong>
-            <span>正在接近 100,000 证据目标</span>
-            <small>22,000 学习证据点</small>
+            <h2>Evidence Trajectory</h2>
+            <p>Completed stages: 12</p>
+            <strong>75,000</strong>
+            <span>approaching the 100,000 evidence target</span>
+            <small>22,000 learning evidence points</small>
             <div className="comparison-pills">
-              <em>距目标还差 25,000</em>
-              <em>目标达成 75%</em>
+              <em>25,000 left to target</em>
+              <em>Revision lift +12%</em>
             </div>
           </div>
 
           <div className="comparison-chart calm-trajectory-chart">
             <div className="chart-legend">
-              <span><i className="lime-dot" />今年</span>
-              <span><i className="violet-dot" />去年</span>
+              <span><i className="lime-dot" />This year</span>
+              <span><i className="violet-dot" />Last year</span>
             </div>
             <div className="trajectory-blocks" aria-hidden="true">
               {trajectoryBlocks.map(([level, tone], index) => (
@@ -131,15 +158,57 @@ export default async function StudentDashboardPage({ params }: PageProps) {
           </div>
         </section>
 
+        <section className="student-insight-grid" aria-label="Personal learning guidance">
+          <article className="student-insight-card action">
+            <div>
+              <span className="student-insight-icon"><Target size={18} /></span>
+              <small>Next best move</small>
+            </div>
+            <h2>Attach one source before group synthesis.</h2>
+            <p>Your claim is clear, but it needs a cited rule about access, retention, or appeals.</p>
+            <Link href={`/student/tasks/${taskId}/resources`}>
+              Open evidence library
+              <ArrowUpRight size={16} />
+            </Link>
+          </article>
+
+          <article className="student-insight-card group">
+            <div>
+              <span className="student-insight-icon"><MessageSquareText size={18} /></span>
+              <small>Group signal</small>
+            </div>
+            <h2>Blair is waiting for your restatement.</h2>
+            <p>Restate Blair's privacy concern before adding your governance condition.</p>
+            <div className="student-peer-stack" aria-hidden="true">
+              <span>A</span>
+              <span>B</span>
+              <span>C</span>
+              <span>D</span>
+            </div>
+          </article>
+
+          <article className="student-insight-card evidence">
+            <div>
+              <span className="student-insight-icon"><BookOpen size={18} /></span>
+              <small>Evidence trail</small>
+            </div>
+            <ul>
+              <li><CheckCircle2 size={15} />Policy excerpt used in claim</li>
+              <li><FileText size={15} />Accuracy table needs context</li>
+              <li><ShieldCheck size={15} />Appeal rule still missing</li>
+            </ul>
+          </article>
+        </section>
+
         <section className="analytics-project-strip">
           <div>
-            <span>当前项目</span>
+            <span>Current Project</span>
             <strong>{task.title}</strong>
           </div>
           <div className="project-strip-meta">
-            <span><Clock3 size={15} />本周 8.5 小时</span>
+            <span><Clock3 size={15} />8.5 hours this week</span>
             <Link href={`/student/tasks/${taskId}/materials`}>
-              继续学习
+              Continue Learning
               <ArrowUpRight size={17} />
             </Link>
           </div>

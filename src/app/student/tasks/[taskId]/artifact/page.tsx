@@ -32,14 +32,14 @@ export default async function ArtifactPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>来自预探究</summary>
+              <summary>From Pre-Inquiry</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <span className="badge green">初始观点</span>
+                  <span className="badge green">Initial Viewpoint</span>
                   <p>{inquiry.initialPosition}</p>
                 </div>
                 <div className="context-card">
-                  <span className="badge gold">不确定点</span>
+                  <span className="badge gold">Uncertainty</span>
                   <p>{inquiry.uncertainties.join("；")}</p>
                 </div>
               </div>
@@ -47,7 +47,7 @@ export default async function ArtifactPage({ params }: PageProps) {
           </div>
           <div className="context-section">
             <details>
-              <summary>可引用材料</summary>
+              <summary>Citable Materials</summary>
               <div className="context-section-content">
                 {materials.map((material) => (
                   <div className="context-card" key={material.id}>
@@ -61,7 +61,7 @@ export default async function ArtifactPage({ params }: PageProps) {
           </div>
           <div className="context-section">
             <details>
-              <summary>版本历史</summary>
+              <summary>Version History</summary>
               <div className="context-section-content">
                 {versions.map((version) => (
                   <div className="context-card" key={version.id}>

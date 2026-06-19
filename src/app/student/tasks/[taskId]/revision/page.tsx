@@ -16,7 +16,7 @@ export default async function RevisionPage({ params }: PageProps) {
     .filter((feedback) => feedback.artifactId === artifact.id)
     .map((feedback) => ({
       id: feedback.id,
-      from: getUser(feedback.reviewerId)?.name ?? "同伴",
+      from: getUser(feedback.reviewerId)?.name ?? "Peer",
       type: feedback.type,
       content: feedback.content
     }));
@@ -29,17 +29,17 @@ export default async function RevisionPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>修正原则</summary>
+              <summary>Revision Principle</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <p>修正时要说明：改了什么、为什么改、来源于哪条反馈或证据。</p>
+                  <p>When revising, explain what changed, why it changed, and which feedback or evidence shaped the change.</p>
                 </div>
               </div>
             </details>
           </div>
           <div className="context-section">
             <details>
-              <summary>当前作品</summary>
+              <summary>Current Artifact</summary>
               <div className="context-section-content">
                 <div className="context-card">
                   <h3>{artifact.title}</h3>

@@ -3,8 +3,8 @@ import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI 支架式协作探究学习系统",
-  description: "Collaborative inquiry learning prototype"
+  title: "brevity",
+  description: "Collaborative inquiry learning platform"
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <body>
         {children}
         <LanguageToggle />

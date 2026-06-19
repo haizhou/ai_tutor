@@ -21,10 +21,10 @@ export default async function ReflectionPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>反思目标</summary>
+              <summary>Reflection Goal</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <p>回看观点变化、证据影响、同伴影响和仍未解决的问题。</p>
+                  <p>Review viewpoint changes, evidence influence, peer influence, and unresolved questions.</p>
                 </div>
               </div>
             </details>
@@ -33,9 +33,9 @@ export default async function ReflectionPage({ params }: PageProps) {
       }
     >
       <ReflectionStudioClient
-        groupInsight="小组把支持/反对的分歧转化成了有限场景下的治理方案。"
+        groupInsight="The group turned a support-versus-oppose disagreement into a governance plan for limited scenarios."
         initialPosition={inquiry.initialPosition}
-        revisedPosition={revision?.rationale ?? "我开始更关注治理条件和证据来源。"}
+        revisedPosition={revision?.rationale ?? "I started paying more attention to governance conditions and evidence sources."}
       />
     </StudioShell>
   );

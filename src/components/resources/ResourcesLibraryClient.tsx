@@ -20,11 +20,11 @@ interface ResourcesLibraryClientProps {
 }
 
 const categories: Array<{ id: ResourceKind; label: string; icon: React.ReactNode }> = [
-  { id: "materials", label: "教师材料", icon: <BookOpen size={18} /> },
-  { id: "mine", label: "我的作品", icon: <Sparkles size={18} /> },
-  { id: "peers", label: "同伴作品", icon: <UsersRound size={18} /> },
-  { id: "evidence", label: "小组证据", icon: <Archive size={18} /> },
-  { id: "episodes", label: "过程证据", icon: <FileText size={18} /> }
+  { id: "materials", label: "Teacher Materials", icon: <BookOpen size={18} /> },
+  { id: "mine", label: "My Artifacts", icon: <Sparkles size={18} /> },
+  { id: "peers", label: "Peer Artifacts", icon: <UsersRound size={18} /> },
+  { id: "evidence", label: "Group Evidence", icon: <Archive size={18} /> },
+  { id: "episodes", label: "Process Evidence", icon: <FileText size={18} /> }
 ];
 
 function kindLabel(kind: ResourceItem["kind"]) {
@@ -57,46 +57,36 @@ export function ResourcesLibraryClient({ items }: ResourcesLibraryClientProps) {
     <div className="resources-page">
       <header className="resources-header">
         <div>
-          <div className="eyebrow">学习资产库</div>
-          <h1>资源库</h1>
-          <p>{items.length} 份资源 · 材料、作品、证据与过程记录</p>
+          <div className="eyebrow">Learning Asset Library</div>
+          <h1>Resources</h1>
+          <p>{items.length} resources / materials, artifacts, evidence, and process records</p>
         </div>
         <div className="resources-search">
           <Search size={18} />
-          <input onChange={(event) => setQuery(event.target.value)} placeholder="搜索资源..." value={query} />
+          <input onChange={(event) => setQuery(event.target.value)} placeholder="Search resources..." value={query} />
         </div>
       </header>
 
       <section className="resources-category-band">
         <div>
-          <h2>按分类浏览</h2>
-          <p>快速查看本次探究产出的所有材料与过程记录。</p>
+          <h2>Browse by Category</h2>
+          <p>Quickly review every material and process record produced in this inquiry.</p>
         </div>
         <div className="resources-categories">
           {categories.map((category) => {
             const count = items.filter((item) => item.kind === category.id).length;
             return (
-              <button
-                className={`resource-category ${active === category.id ? "active" : ""}`}
-                key={category.id}
-                onClick={() => setActive(category.id)}
-                type="button"
-              >
+              <button className={`resource-category ${active === category.id ? "active" : ""}`} key={category.id} onClick={() => setActive(category.id)} type="button">
                 <span className="resource-category-icon">{category.icon}</span>
-                <span>
-                  <strong>{category.label}</strong>
-                  <small>{count} 项</small>
-                </span>
+                <span><strong>{category.label}</strong><small>{count} items</small></span>
               </button>
             );
           })}
         </div>
       </section>
 
-      <nav className="resource-tabs" aria-label="资源筛选">
-        <button className={active === "all" ? "active" : ""} onClick={() => setActive("all")} type="button">
-          全部 <span>{items.length}</span>
-        </button>
+      <nav className="resource-tabs" aria-label="Resource filters">
+        <button className={active === "all" ? "active" : ""} onClick={() => setActive("all")} type="button">All <span>{items.length}</span></button>
         {categories.map((category) => (
           <button className={active === category.id ? "active" : ""} key={category.id} onClick={() => setActive(category.id)} type="button">
             {category.label} <span>{items.filter((item) => item.kind === category.id).length}</span>
@@ -113,16 +103,10 @@ export function ResourcesLibraryClient({ items }: ResourcesLibraryClientProps) {
             </div>
             <h2>{item.title}</h2>
             <p>{item.description}</p>
-            <div className="resource-meta">
-              <span>{item.meta}</span>
-              <span>By {item.owner}</span>
-            </div>
+            <div className="resource-meta"><span>{item.meta}</span><span>By {item.owner}</span></div>
             <div className="between">
-              <span className="muted">{item.pinned ? "已置顶" : "可查看"}</span>
-              <button className="btn secondary" type="button">
-                <span>打开</span>
-                <LinkIcon size={15} />
-              </button>
+              <span className="muted">{item.pinned ? "Pinned" : "Available"}</span>
+              <button className="btn secondary" type="button"><span>Open</span><LinkIcon size={15} /></button>
             </div>
           </article>
         ))}

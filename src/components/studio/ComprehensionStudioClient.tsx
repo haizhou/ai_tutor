@@ -11,23 +11,25 @@ interface ComprehensionStudioClientProps {
 }
 
 const checks = [
-  "核心观点是否清楚",
-  "是否说明了有限使用条件",
-  "证据和观点是否连接",
-  "不确定点是否可见",
-  "是否说明哪些地方可能被误解"
+  "Is the core viewpoint clear?",
+  "Does it explain the limited-use conditions?",
+  "Are evidence and viewpoint connected?",
+  "Are uncertainties visible?",
+  "Does it name places where peers may misunderstand?"
 ];
 
+const initialChecked: Record<string, boolean> = {
+  "Is the core viewpoint clear?": true,
+  "Does it explain the limited-use conditions?": true,
+  "Are evidence and viewpoint connected?": false,
+  "Are uncertainties visible?": true,
+  "Does it name places where peers may misunderstand?": false
+};
+
 export function ComprehensionStudioClient({ taskId, artifactTitle, artifactContent }: ComprehensionStudioClientProps) {
-  const [concern, setConcern] = useState("别人可能以为我支持全面监控。");
+  const [concern, setConcern] = useState("Peers may think I support broad surveillance.");
   const [reviewVisible, setReviewVisible] = useState(false);
-  const [checked, setChecked] = useState<Record<string, boolean>>({
-    "核心观点是否清楚": true,
-    "是否说明了有限使用条件": true,
-    "证据和观点是否连接": false,
-    "不确定点是否可见": true,
-    "是否说明哪些地方可能被误解": false
-  });
+  const [checked, setChecked] = useState<Record<string, boolean>>(initialChecked);
 
   const missing = useMemo(() => checks.filter((item) => !checked[item]), [checked]);
 
@@ -42,7 +44,7 @@ export function ComprehensionStudioClient({ taskId, artifactTitle, artifactConte
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              现在我会站在同伴视角检查你的作品。目标不是评分，而是确认别人能不能理解你的观点、证据和不确定点。
+              I will now check your artifact from a peer reader's perspective. The goal is not grading; it is making sure others can understand your viewpoint, evidence, and uncertainty.
             </div>
           </div>
 
@@ -52,7 +54,7 @@ export function ComprehensionStudioClient({ taskId, artifactTitle, artifactConte
                 <div className="eyebrow">Artifact</div>
                 <h2>{artifactTitle}</h2>
               </div>
-              <span className="badge gold">待发布</span>
+              <span className="badge gold">Ready to Publish</span>
             </div>
             <div className="generated-card-body">
               <p>{artifactContent}</p>
@@ -61,20 +63,20 @@ export function ComprehensionStudioClient({ taskId, artifactTitle, artifactConte
 
           <div className="coach-turn student">
             <div className="coach-bubble">{concern}</div>
-            <div className="coach-avatar">你</div>
+            <div className="coach-avatar">You</div>
           </div>
 
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              这个担心合理。你可以点击“生成理解检查”，我会把同伴可能看不懂的地方整理出来。
+              That concern makes sense. Generate a comprehension check and I will list what a peer may still miss.
             </div>
           </div>
 
           <div className="row">
             <button className="btn secondary" onClick={() => setReviewVisible(true)} type="button">
               <RefreshCw size={16} />
-              <span>生成理解检查</span>
+              <span>Generate Understanding Check</span>
             </button>
           </div>
 
@@ -83,10 +85,10 @@ export function ComprehensionStudioClient({ taskId, artifactTitle, artifactConte
               <div className="generated-card-header">
                 <div>
                   <div className="eyebrow">Generated</div>
-                  <h2>同伴视角检查</h2>
+                  <h2>Peer Perspective Check</h2>
                 </div>
                 <span className={`badge ${missing.length ? "gold" : "green"}`}>
-                  {missing.length ? `${missing.length} 项待补充` : "可发布"}
+                  {missing.length ? `${missing.length} items to add` : "Ready to Publish"}
                 </span>
               </div>
               <div className="generated-card-body">
@@ -94,21 +96,21 @@ export function ComprehensionStudioClient({ taskId, artifactTitle, artifactConte
                   <button className={`context-card ${checked[item] ? "active" : ""}`} key={item} onClick={() => toggle(item)} type="button">
                     <div className="between">
                       <strong>{item}</strong>
-                      {checked[item] ? <CheckCircle2 size={18} color="#1f7a55" /> : <span className="badge gold">待补充</span>}
+                      {checked[item] ? <CheckCircle2 size={18} color="#1f7a55" /> : <span className="badge gold">Needs Detail</span>}
                     </div>
                   </button>
                 ))}
                 <div className="spotlight-card">
-                  <strong>AI 建议</strong>
+                  <strong>AI Suggestion</strong>
                   <p>
-                    建议在开头补一句：我讨论的是“有限场景下的治理边界”，不是支持全面监控。并把数据保存期限和可引用材料连接起来。
+                    Add one opening sentence that says you are discussing governance boundaries for limited scenarios, not supporting broad surveillance. Then connect data retention limits to the source you cite.
                   </p>
                 </div>
               </div>
               <div className="generated-actions">
-                <button className="btn secondary" onClick={() => setReviewVisible(false)} type="button">继续修改</button>
+                <button className="btn secondary" onClick={() => setReviewVisible(false)} type="button">Keep Revising</button>
                 <Link className="btn" href={`/student/tasks/${taskId}/peer-understanding`}>
-                  <span>确认发布给小组</span>
+                  <span>Confirm and Publish to Group</span>
                   <ArrowRight size={17} />
                 </Link>
               </div>
@@ -122,12 +124,12 @@ export function ComprehensionStudioClient({ taskId, artifactTitle, artifactConte
           <input
             className="input"
             onChange={(event) => setConcern(event.target.value)}
-            placeholder="告诉 AI：你担心同伴哪里看不懂？"
+            placeholder="Tell AI what peers might not understand..."
             value={concern}
           />
           <button className="btn" onClick={() => setReviewVisible(true)} type="button">
             <Send size={16} />
-            <span>检查</span>
+            <span>Check</span>
           </button>
         </div>
       </div>

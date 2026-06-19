@@ -27,7 +27,7 @@ export default async function ResourcesPage({ params }: PageProps) {
       kind: "materials",
       description: material.description,
       meta: material.type,
-      owner: "教师",
+      owner: "Teacher",
       pinned: true
     }));
 
@@ -40,9 +40,9 @@ export default async function ResourcesPage({ params }: PageProps) {
         id: artifact.id,
         title: artifact.title,
         kind: artifact.studentId === student.id ? "mine" : "peers",
-        description: version?.content ?? "作品内容待补充",
+        description: version?.content ?? "Artifact content pending",
         meta: `v${version?.versionNumber ?? 1} · ${artifact.status}`,
-        owner: owner?.name ?? "学生",
+        owner: owner?.name ?? "Student",
         pinned: artifact.studentId === student.id
       };
     });
@@ -53,7 +53,7 @@ export default async function ResourcesPage({ params }: PageProps) {
     kind: "evidence",
     description: item.relatedClaim,
     meta: item.verificationStatus,
-    owner: getUser(item.addedById)?.name ?? "小组",
+    owner: getUser(item.addedById)?.name ?? "Group",
     pinned: item.verificationStatus === "USED"
   }));
 
@@ -63,7 +63,7 @@ export default async function ResourcesPage({ params }: PageProps) {
     kind: "episodes",
     description: episode.description,
     meta: episode.type,
-    owner: episode.studentId ? getUser(episode.studentId)?.name ?? "学生" : "系统",
+    owner: episode.studentId ? getUser(episode.studentId)?.name ?? "Student" : "System",
     pinned: true
   }));
 

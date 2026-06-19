@@ -32,7 +32,7 @@ export default async function FeedbackPage({ params }: PageProps) {
       title: artifact.title,
       content: version.content,
       understood: inquiry.initialPosition,
-      evidence: materials.length ? materials.map((material) => `《${material.title}》`).join("、") : "更多材料"
+      evidence: materials.length ? materials.map((material) => `"${material.title}"`).join(", ") : "more materials"
     };
   });
 
@@ -44,20 +44,20 @@ export default async function FeedbackPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>反馈原则</summary>
+              <summary>Feedback Principles</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <p>先说明你理解到了什么，再提出价值、问题、证据缺口或修正建议。</p>
+                  <p>First state what you understood, then offer value, questions, evidence gaps, or revision suggestions.</p>
                 </div>
               </div>
             </details>
           </div>
           <div className="context-section">
             <details>
-              <summary>高质量反馈</summary>
+              <summary>High-Quality Feedback</summary>
               <div className="context-section-content">
                 <div className="context-card">
-                  <p>具体、礼貌、可行动，并能让对方知道下一步怎么修改。</p>
+                  <p>Specific, respectful, actionable, and clear enough to help the author revise next.</p>
                 </div>
               </div>
             </details>

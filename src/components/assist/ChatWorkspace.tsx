@@ -22,10 +22,10 @@ export function ChatWorkspace({ title, status, children, side, placeholder }: Ch
         </div>
         <div className="chat-stream">{children}</div>
         <div className="chat-input-row">
-          <textarea className="textarea" placeholder={placeholder ?? "你也可以直接告诉我你的想法..."} />
+          <textarea className="textarea" placeholder={placeholder ?? "You can also tell me your thinking directly..."} />
           <button className="btn" type="button">
             <Send size={17} />
-            <span>发送</span>
+            <span>Send</span>
           </button>
         </div>
       </section>
@@ -37,9 +37,7 @@ export function ChatWorkspace({ title, status, children, side, placeholder }: Ch
 export function AssistantMessage({ children }: { children: ReactNode }) {
   return (
     <div className="chat-message">
-      <div className="chat-avatar">
-        <Bot size={18} />
-      </div>
+      <div className="chat-avatar"><Bot size={18} /></div>
       <div className="chat-bubble">{children}</div>
     </div>
   );
@@ -49,9 +47,7 @@ export function UserMessage({ children }: { children: ReactNode }) {
   return (
     <div className="chat-message user">
       <div className="chat-bubble">{children}</div>
-      <div className="chat-avatar">
-        <UserRound size={18} />
-      </div>
+      <div className="chat-avatar"><UserRound size={18} /></div>
     </div>
   );
 }
@@ -66,10 +62,7 @@ interface ChoiceCardProps {
 export function ChoiceCard({ icon, title, description, selected }: ChoiceCardProps) {
   return (
     <button className={`choice-card ${selected ? "selected" : ""}`} type="button">
-      <strong>
-        {icon ?? <Sparkles size={16} />}
-        {title}
-      </strong>
+      <strong>{icon ?? <Sparkles size={16} />}{title}</strong>
       <span className="muted">{description}</span>
     </button>
   );

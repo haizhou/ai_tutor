@@ -6,41 +6,41 @@ import { useMemo, useState } from "react";
 
 const formats = {
   flow: {
-    label: "流程图",
+    label: "Flowchart",
     icon: GitBranch,
-    desc: "表达条件、步骤、治理边界。",
+    desc: "Express conditions, steps, and governance boundaries.",
     nodes: [
-      "是否属于高风险安全场景？",
-      "是否已透明告知学生和家长？",
-      "是否只采集必要数据？",
-      "模型判断是否经过人工复核？",
-      "是否有保存期限、删除机制和申诉渠道？",
-      "禁止：无告知的日常行为评分或长期追踪"
+      "Is this a high-risk safety scenario?",
+      "Have students and parents received transparent notice?",
+      "Is only necessary data collected?",
+      "Has the model judgment been reviewed by a human?",
+      "Are retention limits, deletion rules, and appeal channels defined?",
+      "Prohibited: everyday behavior scoring or long-term tracking without notice"
     ]
   },
   slides: {
-    label: "PPT",
+    label: "Slides",
     icon: Presentation,
-    desc: "适合课堂展示和小组汇报。",
-    nodes: ["问题背景", "我的立场", "关键证据", "风险限制", "治理建议", "我仍不确定的问题"]
+    desc: "Useful for classroom presentation and group reporting.",
+    nodes: ["Problem Background", "My Position", "Key Evidence", "Risk Limits", "Governance Recommendation", "Questions I Still Have"]
   },
   map: {
-    label: "概念图",
+    label: "Concept Map",
     icon: Map,
-    desc: "呈现观点、证据和关系。",
-    nodes: ["安全收益", "隐私风险", "技术准确率", "数据治理", "学生权利", "信任关系"]
+    desc: "Show viewpoints, evidence, and relationships.",
+    nodes: ["Safety Benefits", "Privacy Risks", "Technical Accuracy", "Data Governance", "Student Rights", "Trust Relationship"]
   },
   compare: {
-    label: "对比表",
+    label: "Comparison Table",
     icon: Columns3,
-    desc: "比较不同方案。",
-    nodes: ["全面部署", "完全禁止", "有限场景使用", "优势", "风险", "治理条件"]
+    desc: "Compare different policy options.",
+    nodes: ["Full Deployment", "Complete Ban", "Limited Scenario Use", "Advantages", "Risks", "Governance Conditions"]
   },
   essay: {
-    label: "短报告",
+    label: "Short Report",
     icon: FileText,
-    desc: "展开论证和限制。",
-    nodes: ["中心论点", "论据一", "论据二", "反方观点", "我的修正", "结论"]
+    desc: "Develop reasoning and limitations.",
+    nodes: ["Central Claim", "Reason One", "Reason Two", "Counterposition", "My Revision", "Conclusion"]
   }
 } as const;
 
@@ -53,7 +53,7 @@ interface ArtifactStudioClientProps {
 
 export function ArtifactStudioClient({ taskId, initialContent }: ArtifactStudioClientProps) {
   const [format, setFormat] = useState<Format>("flow");
-  const [description, setDescription] = useState("我想避免别人误解我支持全面监控。");
+  const [description, setDescription] = useState("I want to avoid peers thinking I support broad surveillance.");
   const [generatedFrom, setGeneratedFrom] = useState("");
   const [revision, setRevision] = useState(0);
 
@@ -61,11 +61,11 @@ export function ArtifactStudioClient({ taskId, initialContent }: ArtifactStudioC
   const nodes = useMemo(() => {
     if (!generatedFrom) return [];
     if (revision % 2 === 0) return active.nodes;
-    return [...active.nodes.slice(0, -1), "补充：谁有权访问数据？", active.nodes.at(-1) ?? ""].filter(Boolean);
+    return [...active.nodes.slice(0, -1), "Add: who has permission to access the data?", active.nodes.at(-1) ?? ""].filter(Boolean);
   }, [active.nodes, generatedFrom, revision]);
 
   function generate() {
-    setGeneratedFrom(description.trim() || "按当前预探究内容生成。");
+    setGeneratedFrom(description.trim() || "Generated from current pre-inquiry content.");
     setRevision((current) => current + 1);
   }
 
@@ -76,7 +76,7 @@ export function ArtifactStudioClient({ taskId, initialContent }: ArtifactStudioC
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              现在把你的想法变成展示作品。先选择形式，再告诉我你想强调什么。草稿会在这里生成，你确认后才进入下一步。
+              Now turn your thinking into a shareable artifact. Choose a format, then tell me what you want to emphasize. A draft will appear here for you to confirm before moving on.
             </div>
           </div>
 
@@ -102,18 +102,18 @@ export function ArtifactStudioClient({ taskId, initialContent }: ArtifactStudioC
 
           <div className="coach-turn student">
             <div className="coach-bubble">{description}</div>
-            <div className="coach-avatar">你</div>
+            <div className="coach-avatar">You</div>
           </div>
 
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              当前将生成：<strong>{active.label}</strong>。你可以修改底部输入框里的要求，然后点击生成。
+              Current draft type: <strong>{active.label}</strong>. Edit the request below, then generate a draft.
             </div>
           </div>
 
           <div className="row">
-            <button className="btn secondary" onClick={generate} type="button">生成草稿</button>
+            <button className="btn secondary" onClick={generate} type="button">Generate Draft</button>
           </div>
 
           {generatedFrom ? (
@@ -121,34 +121,34 @@ export function ArtifactStudioClient({ taskId, initialContent }: ArtifactStudioC
               <div className="generated-card-header">
                 <div>
                   <div className="eyebrow">Generated</div>
-                  <h2>{active.label}草稿</h2>
+                  <h2>{active.label} Draft</h2>
                 </div>
-                <span className="badge gold">待确认</span>
+                <span className="badge gold">Needs Confirmation</span>
               </div>
               <div className="generated-card-body">
                 <div className="spotlight-card">
-                  <strong>生成依据</strong>
+                  <strong>Generated From</strong>
                   <p>{generatedFrom}</p>
                 </div>
                 <div className="artifact-preview">
                   {nodes.map((node, index) => (
                     <div className="flow-node" key={`${index}-${node}`}>
                       <strong>{index + 1}. {node}</strong>
-                      <span className={`badge ${node.includes("禁止") ? "red" : "green"}`}>
-                        {node.includes("禁止") ? "边界" : active.label}
+                      <span className={`badge ${node.includes("Prohibited") ? "red" : "green"}`}>
+                        {node.includes("Prohibited") ? "Boundary" : active.label}
                       </span>
                     </div>
                   ))}
                 </div>
                 <div className="thinking-card">
-                  <strong>作品说明</strong>
+                  <strong>Artifact Note</strong>
                   <p>{initialContent}</p>
                 </div>
               </div>
               <div className="generated-actions">
-                <button className="btn secondary" onClick={generate} type="button">重新生成</button>
+                <button className="btn secondary" onClick={generate} type="button">Regenerate</button>
                 <Link className="btn" href={`/student/tasks/${taskId}/comprehensibility`}>
-                  <span>确认并检查</span>
+                  <span>Confirm and Check</span>
                   <ArrowRight size={17} />
                 </Link>
               </div>
@@ -162,12 +162,12 @@ export function ArtifactStudioClient({ taskId, initialContent }: ArtifactStudioC
           <input
             className="input"
             onChange={(event) => setDescription(event.target.value)}
-            placeholder="描述你想生成什么、强调什么、避免什么误解..."
+            placeholder="Describe what to generate, emphasize, or avoid..."
             value={description}
           />
           <button className="btn" onClick={generate} type="button">
             <Send size={16} />
-            <span>生成</span>
+            <span>Generate</span>
           </button>
         </div>
       </div>

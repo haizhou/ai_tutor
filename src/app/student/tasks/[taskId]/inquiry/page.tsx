@@ -21,13 +21,13 @@ export default async function InquiryPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>助教推荐材料</summary>
+              <summary>Coach-Recommended Materials</summary>
               <div className="context-section-content">
                 {materials.map((material, index) => (
                   <div className={`context-card ${index === 0 ? "active" : ""}`} key={material.id}>
                     <div className="between">
                       <span className="badge">{material.type}</span>
-                      {index === 0 ? <span className="badge green">先读</span> : null}
+                      {index === 0 ? <span className="badge green">Read First</span> : null}
                     </div>
                     <h3>{material.title}</h3>
                     <p>{material.description}</p>
@@ -38,10 +38,10 @@ export default async function InquiryPage({ params }: PageProps) {
           </div>
           <div className="context-section">
             <details>
-              <summary>本阶段会沉淀</summary>
+              <summary>What This Stage Captures</summary>
               <div className="context-section-content">
                 <div className="context-card">
-                  <p>初始观点、不确定点、默认假设、利益相关者和材料引用。这些会进入后续表达和同伴理解。</p>
+                  <p>Initial viewpoint, uncertainties, assumptions, stakeholders, and material references. These move into expression and peer understanding.</p>
                 </div>
               </div>
             </details>

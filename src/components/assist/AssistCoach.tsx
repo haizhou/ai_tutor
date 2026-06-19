@@ -33,7 +33,7 @@ export function AssistCoach({ stage }: AssistCoachProps) {
         </div>
         <div className="row muted">
           <ShieldCheck size={16} />
-          <span>只做引导、检查和提醒，不替你完成学习。</span>
+          <span>Guides, checks, and reminds only. It does not complete the learning for you.</span>
         </div>
       </div>
     </div>

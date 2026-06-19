@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/layout/AppShell";
+import { TeacherGroupObservationClient } from "@/components/teacher/TeacherGroupObservationClient";
 import {
   contributionLinks,
   disagreements,
@@ -22,123 +22,58 @@ export default async function TeacherGroupPage({ params }: PageProps) {
   const group = groups.find((item) => item.id === groupId)!;
   const workspace = workspaces.find((item) => item.taskId === taskId && item.groupId === groupId)!;
   const sharedArtifact = sharedArtifacts.find((item) => item.workspaceId === workspace.id)!;
+  const groupMessages = discussionMessages.filter((message) => message.workspaceId === workspace.id);
+  const groupEvidence = sharedEvidence.filter((item) => item.workspaceId === workspace.id);
+  const groupDisagreements = disagreements.filter((item) => item.workspaceId === workspace.id);
+  const decisions = groupDecisions.filter((item) => item.workspaceId === workspace.id);
+  const links = contributionLinks.filter((item) => item.workspaceId === workspace.id);
+  const members = group.memberIds.map((memberId) => getUser(memberId)!);
 
   return (
-    <AppShell mode="teacher">
-      <div className="topbar">
-        <div>
-          <div className="eyebrow">小组过程观察</div>
-          <h1>{group.name}</h1>
-          <p>{task.title} · {workspace.sharedQuestion}</p>
-        </div>
-        <span className="badge green">{workspace.status}</span>
-      </div>
-
-      <div className="workspace-grid">
-        <aside className="panel">
-          <div className="panel-header">
-            <h3>成员</h3>
-          </div>
-          <div className="panel-body list">
-            {group.memberIds.map((memberId) => (
-              <div className="list-item" key={memberId}>
-                <strong>{getUser(memberId)?.name}</strong>
-              </div>
-            ))}
-          </div>
-        </aside>
-
-        <section className="stack">
-          <div className="panel">
-            <div className="panel-header">
-              <h2>共同产出</h2>
-            </div>
-            <div className="panel-body">
-              <div className="doc-area">
-                {sharedArtifact.content.split("\n").map((line, index) => (
-                  <p key={`${index}-${line}`}>{line}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <h3>讨论轨迹</h3>
-            </div>
-            <div className="panel-body list">
-              {discussionMessages
-                .filter((message) => message.workspaceId === workspace.id)
-                .map((message) => (
-                  <div className="list-item" key={message.id}>
-                    <span className="badge violet">{message.moveType}</span>
-                    <p>{message.content}</p>
-                    <div className="muted">{getUser(message.authorId)?.name}</div>
-                  </div>
-                ))}
-            </div>
-          </div>
-        </section>
-
-        <aside className="stack">
-          <div className="panel">
-            <div className="panel-header">
-              <h3>证据</h3>
-            </div>
-            <div className="panel-body list">
-              {sharedEvidence
-                .filter((item) => item.workspaceId === workspace.id)
-                .map((item) => (
-                  <div className="list-item" key={item.id}>
-                    <span className="badge green">{item.verificationStatus}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.relatedClaim}</p>
-                  </div>
-                ))}
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <h3>分歧与决定</h3>
-            </div>
-            <div className="panel-body list">
-              {disagreements
-                .filter((item) => item.workspaceId === workspace.id)
-                .map((item) => (
-                  <div className="list-item" key={item.id}>
-                    <span className="badge gold">{item.status}</span>
-                    <p>{item.title}</p>
-                  </div>
-                ))}
-              {groupDecisions
-                .filter((item) => item.workspaceId === workspace.id)
-                .map((item) => (
-                  <div className="list-item" key={item.id}>
-                    <span className="badge green">DECISION</span>
-                    <p>{item.title}</p>
-                  </div>
-                ))}
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <h3>贡献链接</h3>
-            </div>
-            <div className="panel-body list">
-              {contributionLinks
-                .filter((item) => item.workspaceId === workspace.id)
-                .map((item) => (
-                  <div className="list-item" key={item.id}>
-                    <span className="badge">{getUser(item.contributorId)?.name}</span>
-                    <p>{item.description}</p>
-                  </div>
-                ))}
-            </div>
-          </div>
-        </aside>
-      </div>
-    </AppShell>
+    <TeacherGroupObservationClient
+      task={{ id: task.id, title: task.title }}
+      group={{ id: group.id, name: group.name }}
+      workspace={{ sharedQuestion: workspace.sharedQuestion, status: workspace.status }}
+      sharedArtifact={{ title: sharedArtifact.title, content: sharedArtifact.content }}
+      members={members.map((member, index) => ({
+        id: member.id,
+        name: member.name,
+        avatarColor: member.avatarColor,
+        position:
+          index === 0
+            ? "Limited use with governance"
+            : index === 1
+              ? "Privacy and appeal rights"
+              : index === 2
+                ? "Accuracy conditions"
+                : "Student pressure risk"
+      }))}
+      messages={groupMessages.map((message) => ({
+        id: message.id,
+        authorName: getUser(message.authorId)?.name ?? "Student",
+        content: message.content,
+        moveType: message.moveType
+      }))}
+      evidence={groupEvidence.map((item) => ({
+        id: item.id,
+        title: item.title,
+        verificationStatus: item.verificationStatus
+      }))}
+      decisions={decisions.map((decision) => ({
+        id: decision.id,
+        title: decision.title,
+        rationale: decision.rationale
+      }))}
+      disagreements={groupDisagreements.map((item) => ({
+        id: item.id,
+        status: item.status,
+        title: item.title
+      }))}
+      counts={{
+        messages: groupMessages.length,
+        evidence: groupEvidence.length,
+        links: links.length
+      }}
+    />
   );
 }

@@ -7,19 +7,19 @@ import { PersonalInquiry } from "@/types/domain";
 
 const lensCopy = {
   safety: {
-    label: "安全收益",
-    prompt: "哪些风险场景真的需要 AI？误判后谁复核？",
-    next: "请补充一个具体允许场景，以及一个必须禁止的场景。"
+    label: "Safety Benefit",
+    prompt: "Which risk scenarios truly need AI, and who reviews a false alert?",
+    next: "Add one specific scenario where use might be allowed and one scenario where it must be prohibited."
   },
   privacy: {
-    label: "隐私治理",
-    prompt: "数据保存多久？谁能访问？学生如何申诉或删除？",
-    next: "请先回答数据保存期限，或者说明你为什么还不确定。"
+    label: "Privacy Governance",
+    prompt: "How long is data stored, who can access it, and how can students appeal or delete records?",
+    next: "Answer the data retention question first, or explain why you are still unsure."
   },
   wellbeing: {
-    label: "学生感受",
-    prompt: "被观察感如何影响信任、行为和校园关系？",
-    next: "请写出一个你担心的学生体验变化。"
+    label: "Student Experience",
+    prompt: "How might being watched affect trust, behavior, and school relationships?",
+    next: "Write one student experience change that concerns you."
   }
 } as const;
 
@@ -42,8 +42,8 @@ export function InquiryStudioClient({ taskId, inquiry }: InquiryStudioClientProp
   const cardData = useMemo(
     () => ({
       position: latestThought,
-      uncertainty: inquiry.uncertainties.join("；"),
-      assumption: inquiry.assumptions.join("；"),
+      uncertainty: inquiry.uncertainties.join("; "),
+      assumption: inquiry.assumptions.join("; "),
       next: active.next
     }),
     [active.next, inquiry.assumptions, inquiry.uncertainties, latestThought]
@@ -63,7 +63,7 @@ export function InquiryStudioClient({ taskId, inquiry }: InquiryStudioClientProp
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              这一阶段不写最终答案。我们先通过对话形成你的初始观点、不确定点和材料依据。需要时，我再帮你整理成 Thinking Cards。
+              This stage is not for writing the final answer. We will use conversation to form your initial viewpoint, uncertainty, and evidence base. When you are ready, I can organize them into Thinking Cards.
             </div>
           </div>
 
@@ -89,28 +89,28 @@ export function InquiryStudioClient({ taskId, inquiry }: InquiryStudioClientProp
           {notes.length === 0 ? (
             <div className="coach-turn student">
               <div className="coach-bubble">{inquiry.initialPosition}</div>
-              <div className="coach-avatar">你</div>
+              <div className="coach-avatar">You</div>
             </div>
           ) : null}
 
           {notes.map((note, index) => (
             <div className="coach-turn student" key={`${index}-${note}`}>
               <div className="coach-bubble">{note}</div>
-              <div className="coach-avatar">你</div>
+              <div className="coach-avatar">You</div>
             </div>
           ))}
 
           <div className="coach-turn">
             <div className="coach-avatar">AI</div>
             <div className="coach-bubble">
-              当你觉得想法够清楚了，我可以把当前对话整理成 Thinking Cards。你也可以继续回答追问。
+              When your thinking feels clear enough, I can turn the current conversation into Thinking Cards. You can also keep answering follow-up questions.
             </div>
           </div>
 
           <div className="row">
             <button className="btn secondary" onClick={() => setCardsVisible(true)} type="button">
               <PanelsTopLeft size={16} />
-              <span>生成 Thinking Cards</span>
+              <span>Generate Thinking Cards</span>
             </button>
           </div>
 
@@ -121,32 +121,32 @@ export function InquiryStudioClient({ taskId, inquiry }: InquiryStudioClientProp
                   <div className="eyebrow">Generated</div>
                   <h2>Thinking Cards</h2>
                 </div>
-                <span className="badge green">可确认</span>
+                <span className="badge green">Ready to Confirm</span>
               </div>
               <div className="generated-card-body">
                 <div className="thinking-grid">
                   <div className="thinking-card">
-                    <strong>当前观点</strong>
+                    <strong>Current Viewpoint</strong>
                     <p>{cardData.position}</p>
                   </div>
                   <div className="thinking-card">
-                    <strong>AI 追问</strong>
+                    <strong>AI Follow-Up</strong>
                     <p>{cardData.next}</p>
                   </div>
                   <div className="thinking-card">
-                    <strong>仍不确定</strong>
+                    <strong>Still Uncertain</strong>
                     <p>{cardData.uncertainty}</p>
                   </div>
                   <div className="thinking-card">
-                    <strong>默认假设</strong>
+                    <strong>Assumptions</strong>
                     <p>{cardData.assumption}</p>
                   </div>
                 </div>
               </div>
               <div className="generated-actions">
-                <button className="btn secondary" onClick={() => setCardsVisible(false)} type="button">继续对话</button>
+                <button className="btn secondary" onClick={() => setCardsVisible(false)} type="button">Continue Conversation</button>
                 <Link className="btn" href={`/student/tasks/${taskId}/artifact`}>
-                  <span>确认并进入表达</span>
+                  <span>Confirm and Move to Expression</span>
                   <ArrowRight size={17} />
                 </Link>
               </div>
@@ -163,12 +163,12 @@ export function InquiryStudioClient({ taskId, inquiry }: InquiryStudioClientProp
             onKeyDown={(event) => {
               if (event.key === "Enter") addThought();
             }}
-            placeholder="继续说你的想法..."
+            placeholder="Continue explaining your thinking..."
             value={thought}
           />
           <button className="btn" onClick={addThought} type="button">
             <Send size={16} />
-            <span>发送</span>
+            <span>Send</span>
           </button>
         </div>
       </div>

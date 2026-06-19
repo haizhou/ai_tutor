@@ -19,20 +19,20 @@ export default async function MaterialsPage({ params }: PageProps) {
         <>
           <div className="context-section">
             <details open>
-              <summary>阅读目标</summary>
+              <summary>Reading Goal</summary>
               <div className="context-section-content">
                 <div className="context-card active">
-                  <p>记录材料如何影响你的判断，而不是复制材料结论。</p>
+                  <p>Record how each source affects your judgment instead of copying its conclusion.</p>
                 </div>
               </div>
             </details>
           </div>
           <div className="context-section">
             <details>
-              <summary>本阶段会沉淀</summary>
+              <summary>What This Stage Captures</summary>
               <div className="context-section-content">
                 <div className="context-card">
-                  <p>阅读笔记、材料摘要、待验证问题。这些会带入个人预探究。</p>
+                  <p>Reading notes, material summaries, and questions to verify. These move into personal pre-inquiry.</p>
                 </div>
               </div>
             </details>

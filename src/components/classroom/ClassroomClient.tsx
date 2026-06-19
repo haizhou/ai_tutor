@@ -19,22 +19,22 @@ interface ClassroomClientProps {
 }
 
 const classGroups = [
-  { id: "alpha", name: "Alpha 小组", topic: "治理边界与申诉机制", tag: "进行中", count: 4, status: "2 条待讨论", type: "mine" },
-  { id: "beta", name: "Beta 小组", topic: "技术准确率与误判风险", tag: "讨论中", count: 5, status: "3 条待查看", type: "class" },
-  { id: "gamma", name: "Gamma 小组", topic: "学生隐私与数据保存", tag: "待反馈", count: 4, status: "1 条待回复", type: "class" },
-  { id: "delta", name: "Delta 小组", topic: "校园安全收益评估", tag: "草稿中", count: 6, status: "4 条待审阅", type: "class" },
-  { id: "echo", name: "Echo 小组", topic: "家长、学校与供应商责任", tag: "已提交", count: 4, status: "已就绪", type: "class" },
-  { id: "nova", name: "Nova 小组", topic: "学生心理压力与信任", tag: "讨论中", count: 5, status: "2 条待查看", type: "class" }
+  { id: "alpha", name: "Alpha Group", topic: "Governance boundaries and appeals", tag: "In Progress", count: 4, status: "2 open topics", type: "mine" },
+  { id: "beta", name: "Beta Group", topic: "Technical accuracy and false-alert risk", tag: "Discussing", count: 5, status: "3 items to review", type: "class" },
+  { id: "gamma", name: "Gamma Group", topic: "Student privacy and data retention", tag: "Needs Feedback", count: 4, status: "1 reply pending", type: "class" },
+  { id: "delta", name: "Delta Group", topic: "Campus safety benefit evaluation", tag: "Drafting", count: 6, status: "4 items to review", type: "class" },
+  { id: "echo", name: "Echo Group", topic: "Parent, school, and vendor responsibility", tag: "Submitted", count: 4, status: "Finished", type: "class" },
+  { id: "nova", name: "Nova Group", topic: "Student stress and trust", tag: "Discussing", count: 5, status: "2 items to review", type: "class" }
 ];
 
-const topicOptions = ["全部", "治理", "技术", "隐私", "安全", "心理"];
+const topicOptions = ["All", "Governance", "Technology", "Privacy", "Safety", "Wellbeing"];
 
 export function ClassroomClient({ currentStudentId, members, taskId }: ClassroomClientProps) {
   const [view, setView] = useState<"classes" | "mine">("classes");
-  const [topic, setTopic] = useState("全部");
+  const [topic, setTopic] = useState("All");
   const [query, setQuery] = useState("");
   const [activeGroupId, setActiveGroupId] = useState("alpha");
-  const [rosterFilter, setRosterFilter] = useState("全部");
+  const [rosterFilter, setRosterFilter] = useState("All");
   const [reminded, setReminded] = useState<string[]>([]);
 
   const activeGroup = classGroups.find((group) => group.id === activeGroupId) ?? classGroups[0];
@@ -42,7 +42,7 @@ export function ClassroomClient({ currentStudentId, members, taskId }: Classroom
   const filteredGroups = useMemo(() => {
     return classGroups.filter((group) => {
       const matchesView = view === "classes" || group.type === "mine";
-      const matchesTopic = topic === "全部" || group.topic.includes(topic);
+      const matchesTopic = topic === "All" || group.topic.toLowerCase().includes(topic.toLowerCase());
       const matchesQuery = `${group.name} ${group.topic}`.toLowerCase().includes(query.toLowerCase());
       return matchesView && matchesTopic && matchesQuery;
     });
@@ -52,10 +52,10 @@ export function ClassroomClient({ currentStudentId, members, taskId }: Classroom
     return members.filter((member) => {
       const matchesQuery = member.name.toLowerCase().includes(query.toLowerCase()) || member.status.toLowerCase().includes(query.toLowerCase());
       const matchesFilter =
-        rosterFilter === "全部" ||
-        (rosterFilter === "教师" && member.role === "TEACHER") ||
-        (rosterFilter === "待反馈" && member.status.includes("反馈")) ||
-        (rosterFilter === "未完成" && member.status.includes("未"));
+        rosterFilter === "All" ||
+        (rosterFilter === "Teacher" && member.role === "TEACHER") ||
+        (rosterFilter === "Needs Feedback" && member.status.toLowerCase().includes("feedback")) ||
+        (rosterFilter === "Incomplete" && member.status.toLowerCase().includes("incomplete"));
       return matchesQuery && matchesFilter;
     });
   }, [members, query, rosterFilter]);
@@ -68,54 +68,29 @@ export function ClassroomClient({ currentStudentId, members, taskId }: Classroom
     <div className="classroom-page">
       <section className="classroom-main">
         <header className="classroom-header">
-          <div>
-            <div className="eyebrow">班级空间</div>
-            <h1>全班</h1>
+          <div><div className="eyebrow">Class Space</div><h1>Whole Class</h1></div>
+          <div className="classroom-tabs" aria-label="Class view">
+            <button className={view === "classes" ? "active" : ""} onClick={() => setView("classes")} type="button">All Groups</button>
+            <button className={view === "mine" ? "active" : ""} onClick={() => setView("mine")} type="button">My Group</button>
           </div>
-          <div className="classroom-tabs" aria-label="班级视图">
-            <button className={view === "classes" ? "active" : ""} onClick={() => setView("classes")} type="button">全班</button>
-            <button className={view === "mine" ? "active" : ""} onClick={() => setView("mine")} type="button">我的组</button>
-          </div>
-          <Link className="classroom-create" href={`/student/tasks/${taskId}/group`}>
-            <span>进入会议讨论</span>
-            <Plus size={17} />
-          </Link>
+          <Link className="classroom-create" href={`/student/tasks/${taskId}/group`}><span>Enter Group Discussion</span><Plus size={17} /></Link>
         </header>
 
         <div className="classroom-filters">
-          <label>
-            <span>班级：</span>
-            <select onChange={(event) => setView(event.target.value as "classes" | "mine")} value={view}>
-              <option value="classes">全班</option>
-              <option value="mine">我的组</option>
-            </select>
-          </label>
-          <label>
-            <span>主题：</span>
-            <select onChange={(event) => setTopic(event.target.value)} value={topic}>
-              {topicOptions.map((item) => <option key={item}>{item}</option>)}
-            </select>
-          </label>
-          <label className="classroom-search">
-            <Search size={16} />
-            <input onChange={(event) => setQuery(event.target.value)} placeholder="搜索小组或成员..." value={query} />
-          </label>
+          <label><span>Class:</span><select onChange={(event) => setView(event.target.value as "classes" | "mine")} value={view}><option value="classes">All Groups</option><option value="mine">My Group</option></select></label>
+          <label><span>Topic:</span><select onChange={(event) => setTopic(event.target.value)} value={topic}>{topicOptions.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <label className="classroom-search"><Search size={16} /><input onChange={(event) => setQuery(event.target.value)} placeholder="Search groups or members..." value={query} /></label>
         </div>
 
         <div className="class-card-grid">
           {filteredGroups.map((item, index) => (
             <button className={`class-group-card ${item.id === activeGroupId ? "active" : ""}`} key={item.id} onClick={() => setActiveGroupId(item.id)} type="button">
-              <div className="class-group-top">
-                <h2>{item.name}</h2>
-                <span>{item.tag}</span>
-              </div>
-              <p>当前议题：</p>
+              <div className="class-group-top"><h2>{item.name}</h2><span>{item.tag}</span></div>
+              <p>Current topic:</p>
               <strong>{item.topic}</strong>
               <div className="class-group-footer">
                 <div className="avatar-stack">
-                  {members.filter((member) => member.role !== "TEACHER").slice(0, 3).map((member) => (
-                    <i key={member.id} style={{ background: member.accent }}>{member.name.slice(0, 1)}</i>
-                  ))}
+                  {members.filter((member) => member.role !== "TEACHER").slice(0, 3).map((member) => <i key={member.id} style={{ background: member.accent }}>{member.name.slice(0, 1)}</i>)}
                   <em>+{item.count + index}</em>
                 </div>
                 <span>{item.status}</span>
@@ -127,49 +102,34 @@ export function ClassroomClient({ currentStudentId, members, taskId }: Classroom
 
       <aside className="classroom-roster">
         <div className="roster-head">
-          <div>
-            <h2>6.01 Class</h2>
-            <span>AI 与社会探究</span>
-          </div>
-          <label className="roster-filter">
-            <span>筛选</span>
-            <select onChange={(event) => setRosterFilter(event.target.value)} value={rosterFilter}>
-              <option>全部</option>
-              <option>教师</option>
-              <option>待反馈</option>
-              <option>未完成</option>
-            </select>
-          </label>
+          <div><h2>6.01 Class</h2><span>AI and Society Inquiry</span></div>
+          <label className="roster-filter"><span>Filter</span><select onChange={(event) => setRosterFilter(event.target.value)} value={rosterFilter}><option>All</option><option>Teacher</option><option>Needs Feedback</option><option>Incomplete</option></select></label>
         </div>
 
-        <div className="roster-topic">
-          <span>当前小组：</span>
-          <strong>{activeGroup.name}</strong>
-          <small>{activeGroup.topic}</small>
-        </div>
+        <div className="roster-topic"><span>Current group:</span><strong>{activeGroup.name}</strong><small>{activeGroup.topic}</small></div>
 
         <div className="roster-list">
           {filteredMembers.map((member) => (
             <div className="roster-row" key={member.id}>
               <span className="roster-avatar" style={{ background: member.accent }}>{member.name.slice(0, 1)}</span>
-              <strong>{member.name}</strong>
-              <small>{reminded.includes(member.id) ? "已提醒" : member.status}</small>
+              <strong>{member.id === currentStudentId ? `${member.name} (You)` : member.name}</strong>
+              <small>{reminded.includes(member.id) ? "Reminder sent" : member.status}</small>
               {member.role === "TEACHER" ? (
-                <a href="mailto:teacher@example.edu"><Mail size={16} />联系</a>
-              ) : member.status.includes("未") ? (
-                <button onClick={() => remind(member.id)} type="button"><Bell size={16} />{reminded.includes(member.id) ? "已提醒" : "提醒"}</button>
-              ) : member.status.includes("反馈") ? (
-                <Link href={`/student/tasks/${taskId}/feedback`}><MessageSquare size={16} />反馈</Link>
+                <a href="mailto:teacher@example.edu"><Mail size={16} />Contact</a>
+              ) : member.status.toLowerCase().includes("incomplete") ? (
+                <button onClick={() => remind(member.id)} type="button"><Bell size={16} />{reminded.includes(member.id) ? "Sent" : "Remind"}</button>
+              ) : member.status.toLowerCase().includes("feedback") ? (
+                <Link href={`/student/tasks/${taskId}/feedback`}><MessageSquare size={16} />Feedback</Link>
               ) : (
-                <Link href={`/student/tasks/${taskId}/resources`}><FileText size={16} />作品</Link>
+                <Link href={`/student/tasks/${taskId}/resources`}><FileText size={16} />Artifact</Link>
               )}
             </div>
           ))}
         </div>
 
         <div className="roster-summary">
-          <span><CheckCircle2 size={16} />{members.filter((member) => member.role !== "TEACHER").length - 1} 已参与</span>
-          <span><UsersRound size={16} />{classGroups.length} 个讨论小组</span>
+          <span><CheckCircle2 size={16} />{members.filter((member) => member.role !== "TEACHER").length - 1} joined</span>
+          <span><UsersRound size={16} />{classGroups.length} discussion groups</span>
         </div>
       </aside>
     </div>

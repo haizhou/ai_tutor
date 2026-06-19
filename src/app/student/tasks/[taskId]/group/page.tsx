@@ -27,9 +27,9 @@ export default async function GroupWorkspacePage({ params }: PageProps) {
     const inquiry = personalInquiries.find((item) => item.studentId === memberId);
     return {
       id: memberId,
-      name: getUser(memberId)?.name ?? "成员",
-      position: inquiry?.initialPosition ?? "尚未提交观点",
-      uncertainty: inquiry?.uncertainties.join("；") ?? "暂无"
+      name: getUser(memberId)?.name ?? "Member",
+      position: inquiry?.initialPosition ?? "No viewpoint submitted yet",
+      uncertainty: inquiry?.uncertainties.join("; ") ?? "None yet"
     };
   });
 
@@ -55,7 +55,7 @@ export default async function GroupWorkspacePage({ params }: PageProps) {
     .filter((item) => item.workspaceId === workspace.id)
     .map((item) => ({
       id: item.id,
-      author: getUser(item.authorId)?.name ?? "成员",
+      author: getUser(item.authorId)?.name ?? "Member",
       type: item.moveType,
       content: item.content
     }));

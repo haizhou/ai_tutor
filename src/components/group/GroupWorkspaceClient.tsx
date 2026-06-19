@@ -43,10 +43,10 @@ interface GroupWorkspaceClientProps {
 }
 
 const agenda = [
-  { title: "观点对齐", progress: 78 },
-  { title: "证据选择", progress: 54 },
-  { title: "分歧处理", progress: 28 },
-  { title: "共同产出", progress: 42 }
+  { title: "Viewpoint Alignment", progress: 78 },
+  { title: "Evidence Selection", progress: 54 },
+  { title: "Disagreement Work", progress: 28 },
+  { title: "Shared Output", progress: 42 }
 ];
 
 export function GroupWorkspaceClient({
@@ -68,9 +68,9 @@ export function GroupWorkspaceClient({
   const selectedEvidenceItems = evidence.filter((item) => selectedEvidence.includes(item.id));
 
   const keyPoint = useMemo(() => {
-    if (!activeMember) return "先选择一位同学，围绕 TA 的观点进行澄清和追问。";
-    if (!selectedEvidenceItems.length) return "当前还没有选择证据，建议先挑选一条能支撑或挑战该观点的材料。";
-    return `${activeMember.name} 的观点需要和已选证据建立更明确的连接。`;
+    if (!activeMember) return "Choose one member first, then clarify and question that viewpoint.";
+    if (!selectedEvidenceItems.length) return "No evidence has been selected yet. Choose one source that can support or challenge this viewpoint.";
+    return `${activeMember.name}'s viewpoint needs a clearer connection to the selected evidence.`;
   }, [activeMember, selectedEvidenceItems.length]);
 
   function toggleEvidence(id: string) {
@@ -78,11 +78,11 @@ export function GroupWorkspaceClient({
   }
 
   function generateDoc() {
-    const evidenceText = selectedEvidenceItems.map((item) => `- ${item.title}`).join("\n") || "- 待补充证据";
+    const evidenceText = selectedEvidenceItems.map((item) => `- ${item.title}`).join("\n") || "- Evidence to add";
     setDoc(
-      `## 小组共同立场\n\n我们认为这个项目议题不应被简单支持或反对。只有在限定场景、透明告知、数据最小化、人工复核、保存期限和申诉机制明确的情况下，技术方案才可以作为安全辅助工具使用。\n\n## 观点整合\n\n${members
-        .map((member) => `- ${member.name}：${member.position}`)
-        .join("\n")}\n\n## 已使用证据\n\n${evidenceText}\n\n## 未解决问题\n\n谁有权访问相关数据，以及学生如何有效申诉。`
+      `## Shared Group Position\n\nWe think this issue should not be answered with a simple yes or no. AI surveillance may be used as a safety support tool only when limited scenarios, transparent notice, data minimization, human review, retention limits, and appeal mechanisms are clearly defined.\n\n## Viewpoint Integration\n\n${members
+        .map((member) => `- ${member.name}: ${member.position}`)
+        .join("\n")}\n\n## Evidence Used\n\n${evidenceText}\n\n## Unresolved Questions\n\nWho has permission to access the relevant data, and how can students appeal effectively?`
     );
     setReportVisible(true);
   }
@@ -94,8 +94,8 @@ export function GroupWorkspaceClient({
       ...current,
       {
         id: `msg-${Date.now()}`,
-        author: "我",
-        type: "观点",
+        author: "Me",
+        type: "Viewpoint",
         content: clean
       }
     ]);
@@ -110,7 +110,7 @@ export function GroupWorkspaceClient({
         </div>
         <div className="room-status">
           <span />
-          <strong>协作中 · 40:12</strong>
+          <strong>Collaborating / 40:12</strong>
         </div>
         <div className="room-link">
           <Link2 size={16} />
@@ -118,7 +118,7 @@ export function GroupWorkspaceClient({
         </div>
         <Link className="room-invite" href={`/student/tasks/${taskId}/community`}>
           <Plus size={17} />
-          <span>邀请成员</span>
+          <span>Invite Members</span>
         </Link>
       </header>
 
@@ -129,8 +129,8 @@ export function GroupWorkspaceClient({
               <UsersRound size={18} />
               <Link href={`/student/tasks/${taskId}/community`}><ArrowRight size={17} /></Link>
             </div>
-            <h2>Alpha 小组协作</h2>
-            <p>今天先完成观点整合，再决定哪些证据进入最终报告。</p>
+            <h2>Alpha Group Collaboration</h2>
+            <p>Finish viewpoint integration first, then decide which evidence belongs in the final report.</p>
             <div className="room-members">
               {members.slice(0, 4).map((member) => (
                 <button
@@ -159,7 +159,7 @@ export function GroupWorkspaceClient({
                   <ArrowRight size={16} />
                 </summary>
                 <div className="agenda-progress"><i style={{ width: `${item.progress}%` }} /></div>
-                <p>{item.title === "分歧处理" ? "把不同观点转成条件、边界或待验证问题。" : "只展示当前需要处理的信息，其余内容保持折叠。"}</p>
+                <p>{item.title === "Disagreement Work" ? "Turn different views into conditions, boundaries, or questions to verify." : "Only the current information is expanded; everything else stays folded."}</p>
               </details>
             ))}
           </section>
@@ -169,29 +169,29 @@ export function GroupWorkspaceClient({
           <div className="stage-main-card">
             <div className="stage-gradient" />
             <div className="stage-content">
-              <div className="eyebrow">当前发言</div>
-              <h1>{reportVisible ? "共同产出草稿" : activeMember?.name ?? "小组讨论"}</h1>
-              <p>{reportVisible ? sharedQuestion : "当前先围绕这位同学的观点进行澄清、追问和证据连接。"}</p>
+              <div className="eyebrow">Current Speaker</div>
+              <h1>{reportVisible ? "Shared Output Draft" : activeMember?.name ?? "Group Discussion"}</h1>
+              <p>{reportVisible ? sharedQuestion : "First clarify, question, and connect evidence around this member's viewpoint."}</p>
               {reportVisible ? (
                 <div className="stage-doc">{doc}</div>
               ) : (
                 <div className="stage-speaker-card">
-                  <strong>观点</strong>
+                  <strong>Viewpoint</strong>
                   <p>{activeMember?.position}</p>
-                  <strong>仍需澄清</strong>
+                  <strong>Still Needs Clarification</strong>
                   <p>{activeMember?.uncertainty}</p>
-                  <span>会议完成后，再由协作助教生成共同产出草稿。</span>
+                  <span>After the meeting, the collaboration coach can generate a shared output draft.</span>
                 </div>
               )}
             </div>
             <div className="stage-actions">
               <button className="room-tool-button" onClick={generateDoc} type="button">
                 <Sparkles size={18} />
-                <span>生成共同产出</span>
+                <span>Generate Shared Output</span>
               </button>
               <Link className="room-tool-button dark" href={`/student/tasks/${taskId}/reflection`}>
                 <ArrowRight size={18} />
-                <span>进入反思</span>
+                <span>Enter Reflection</span>
               </Link>
             </div>
           </div>
@@ -219,8 +219,8 @@ export function GroupWorkspaceClient({
           <section className="room-card keypoints-card">
             <div className="room-card-header">
               <div>
-                <div className="eyebrow">当前焦点</div>
-                <h2>协作助教</h2>
+                <div className="eyebrow">Current Focus</div>
+                <h2>Collaboration Coach</h2>
               </div>
               <Bot size={18} />
             </div>
@@ -233,7 +233,7 @@ export function GroupWorkspaceClient({
             <div className="keypoints-scroll">
               <details open className="room-detail">
                 <summary>
-                  <span>已选证据</span>
+                  <span>Selected Evidence</span>
                   <small>{selectedEvidenceItems.length}</small>
                 </summary>
                 <div className="evidence-compact-list">
@@ -253,7 +253,7 @@ export function GroupWorkspaceClient({
 
               <details className="room-detail">
                 <summary>
-                  <span>成员观点</span>
+                  <span>Member Viewpoints</span>
                   <small>{members.length}</small>
                 </summary>
                 <div className="compact-text-list">
@@ -276,7 +276,7 @@ export function GroupWorkspaceClient({
 
               <details className="room-detail">
                 <summary>
-                  <span>待处理分歧</span>
+                  <span>Open Disagreements</span>
                   <small>{disagreements.length}</small>
                 </summary>
                 <div className="compact-text-list">
@@ -295,14 +295,14 @@ export function GroupWorkspaceClient({
             <div className="room-card-header">
               <div>
                 <div className="eyebrow">Chat</div>
-                <h2>讨论流</h2>
+                <h2>Discussion Stream</h2>
               </div>
               <MessageSquare size={18} />
             </div>
 
             <div className="room-chat-list">
               {messages.slice(-4).map((item) => (
-                <div className={`room-chat-message ${item.author === "我" ? "mine" : ""}`} key={item.id}>
+                <div className={`room-chat-message ${item.author === "Me" ? "mine" : ""}`} key={item.id}>
                   <strong>{item.author}</strong>
                   <p>{item.content}</p>
                 </div>
@@ -315,7 +315,7 @@ export function GroupWorkspaceClient({
                 onKeyDown={(event) => {
                   if (event.key === "Enter") sendMessage();
                 }}
-                placeholder="在此输入你的发言..."
+                placeholder="Type your contribution here..."
                 value={message}
               />
               <button onClick={sendMessage} type="button">

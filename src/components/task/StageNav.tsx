@@ -4,16 +4,16 @@ import { TaskStage } from "@/types/domain";
 import { AssistCoach } from "@/components/assist/AssistCoach";
 
 const stages: Array<{ id: TaskStage; label: string; href: string }> = [
-  { id: "overview", label: "任务说明", href: "" },
-  { id: "materials", label: "材料阅读", href: "materials" },
-  { id: "inquiry", label: "个人预探究", href: "inquiry" },
-  { id: "artifact", label: "个人表达", href: "artifact" },
-  { id: "comprehensibility", label: "可理解性检查", href: "comprehensibility" },
-  { id: "peer-understanding", label: "同伴理解", href: "peer-understanding" },
-  { id: "feedback", label: "同伴反馈", href: "feedback" },
-  { id: "revision", label: "个人修正", href: "revision" },
-  { id: "group", label: "小组协作", href: "group" },
-  { id: "reflection", label: "最终反思", href: "reflection" }
+  { id: "overview", label: "Task Overview", href: "" },
+  { id: "materials", label: "Read Materials", href: "materials" },
+  { id: "inquiry", label: "Personal Pre-Inquiry", href: "inquiry" },
+  { id: "artifact", label: "Personal Expression", href: "artifact" },
+  { id: "comprehensibility", label: "Comprehensibility Check", href: "comprehensibility" },
+  { id: "peer-understanding", label: "Peer Understanding", href: "peer-understanding" },
+  { id: "feedback", label: "Peer Feedback", href: "feedback" },
+  { id: "revision", label: "Personal Revision", href: "revision" },
+  { id: "group", label: "Group Collaboration", href: "group" },
+  { id: "reflection", label: "Final Reflection", href: "reflection" }
 ];
 
 interface StageNavProps {
@@ -28,7 +28,7 @@ export function StageNav({ taskId, current }: StageNavProps) {
     <>
       <div className="panel">
         <div className="panel-header">
-          <h3>学习流程</h3>
+          <h3>Learning Flow</h3>
         </div>
         <div className="panel-body compact-stack">
           {stages.map((stage, index) => {
